@@ -604,3 +604,17 @@ body.scrolled .back-float { opacity: 1; transform: none; pointer-events: auto; }
 .keep { text-transform: none; letter-spacing: .02em; }
 .t-body s, .blk s { text-decoration-color: #ff6b5b; text-decoration-thickness: 2px; }
 .fig-caption { font: italic 400 17px/1.55 var(--serif); color: var(--muted); margin: -6px 0 18px; max-width: 72ch; }
+
+/* Guide and policy pages (tools/texts/policies.py) */
+.policy .t-head h1 em { color: var(--cyan); }
+.policy .updated { margin-top: 14px; font: 500 13px/1.5 var(--mono); color: var(--soft); letter-spacing: .04em; }
+.doc { max-width: 74ch; padding-bottom: 80px; }
+.doc section { scroll-margin-top: 84px; }
+.doc p + p, .doc p + ul, .doc p + ol, .doc ul + p, .doc ol + p { margin-top: 12px; }
+.doc ul, .doc ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.doc li::marker { color: var(--cyan); }
+.doc a { color: var(--cyan); text-underline-offset: 3px; }
+.doc code { font: 500 .88em/1.4 var(--mono); background: var(--navy); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+.doc-more { margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--line); font: 500 14px/1.6 var(--mono); color: var(--soft); }
+.doc-more a { color: var(--muted); }
+.foot-legal { margin-top: 12px; }

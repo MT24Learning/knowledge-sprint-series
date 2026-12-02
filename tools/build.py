@@ -31,6 +31,7 @@ REPO_URL = "https://github.com/MT24Learning/knowledge-sprint-series"
 SITE_URL = "https://mt24learning.github.io/knowledge-sprint-series/"
 ZENODO = "https://zenodo.org/communities/mt24-learning"
 ORCID = "0009-0000-9113-1687"
+EMAIL = "mt24learning.support@gmail.com"
 TOTAL_PHASES, TOTAL_SPRINTS = 27, 90
 SOCIAL = [
     ("LinkedIn", "https://www.linkedin.com/in/mohammed-tahri24"),
@@ -511,6 +512,12 @@ def readme():
     ] + [
         "",
         "Copyright © 2026 Mohammed Tahri (MT24).",
+        "",
+        "## Using the series",
+        "",
+        f"The [guide]({SITE_URL}guide/), the [terms of use]({SITE_URL}terms/) (including how the series is made), "
+        f"the [privacy policy]({SITE_URL}privacy/) and the [code of conduct]({SITE_URL}code-of-conduct/) are on the "
+        f"website. Questions and corrections: [{EMAIL}](mailto:{EMAIL}) or an issue in this repository.",
         "",
         "## Integrity",
         "",

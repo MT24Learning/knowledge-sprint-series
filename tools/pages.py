@@ -4,7 +4,8 @@ the search page, the 404 page, sitemap.xml, the page images, the social cards an
 Called by tools/website.py after docs/index.html. A phase gets pages once tools/texts/phase_NN.py
 exists; until then the site links to its page on GitHub. Everything written here is generated:
 docs/sprints/, docs/phases/, docs/search/, docs/404.html, docs/sitemap.xml, docs/img/pages/,
-docs/img/social/ and docs/pagefind/ (rebuilt from scratch by Pagefind on every build).
+docs/img/social/ and docs/pagefind/ (rebuilt from scratch by Pagefind on every build). The guide and policy
+pages (docs/guide/, docs/privacy/, docs/terms/, docs/code-of-conduct/) come from tools/texts/policies.py.
 """
 import builtins
 import hashlib
@@ -302,6 +303,10 @@ def site_footer(b, up):
         f'    <p><a href="https://orcid.org/{b.ORCID}">ORCID</a> · <a href="{b.ZENODO}">Zenodo</a> · '
         f'<a href="{b.REPO_URL}">Source and data</a> · <a href="{up}fonts/OFL.txt">Font licences</a> · '
         f'<a href="{up}licenses/bootstrap-icons.txt">Icon licence</a></p>',
+        "  </div>",
+        '  <div class="foot-row foot-legal">',
+        "    <p>" + " · ".join(f'<a href="{up}{P["path"]}">{e(P["title"])}</a>' for P in load_policies()) + "</p>",
+        f'    <p>Contact: <a href="mailto:{b.EMAIL}">{b.EMAIL}</a></p>',
         "  </div>", "  </div>", "</footer>", f'<script src="{up}site.js" defer></script>', "</body>", "</html>",
     ]
 
@@ -907,6 +912,78 @@ def extra_page(b, key, X):
     return "\n".join(w)
 
 
+# ---------------------------------------------------------------- policy pages
+
+def load_policies():
+    """tools/texts/policies.py: the guide, privacy, terms and conduct pages, in footer order."""
+    path = os.path.join(TEXTS, "policies.py")
+    if not os.path.exists(path):
+        return []
+    spec = importlib.util.spec_from_file_location("texts_policies", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return [dict(P, updated=mod.UPDATED) for P in mod.PAGES]
+
+
+def rich(b, text):
+    """md() plus [links](url) and the {site}, {repo}, {zenodo}, {cc} and {email} fields."""
+    for k, v in (("{site}", b.SITE_URL), ("{repo}", b.REPO_URL), ("{zenodo}", b.ZENODO), ("{cc}", CC),
+                 ("{email}", f"[{b.EMAIL}](mailto:{b.EMAIL})")):
+        text = text.replace(k, v)
+    parts = text.split("`")  # odd parts are `code`
+    out = "".join(f"<code>{e(x)}</code>" if i % 2 else md(x, links=False) for i, x in enumerate(parts))
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', out)
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def long_date(iso):
+    y, m, d = (int(x) for x in iso.split("-"))
+    months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+              "November", "December"]
+    return f"{d} {months[m - 1]} {y}"
+
+
+def policy_page(b, P):
+    up = "../"
+    url = b.SITE_URL + P["path"]
+    ld = {"@context": "https://schema.org", "@type": "WebPage", "name": P["title"], "url": url,
+          "description": P["dek"], "inLanguage": "en", "dateModified": P["updated"], "author": person(b),
+          "isPartOf": {"@type": "CreativeWorkSeries", "name": "MT24 Learning — Knowledge Sprint Series", "url": b.SITE_URL}}
+    w = head(b, title=f"{P['title']} · Knowledge Sprint Series", description=P["dek"], path=P["path"],
+             image="img/brand/social.png", image_size=(1280, 640), depth=1,
+             jsonld=[ld, crumbs_ld(b, [("Home", ""), (P["title"], P["path"])])], kind="website")
+    w += ['<main id="main" class="text-page policy">',
+          '<nav class="crumbs wrap" aria-label="Breadcrumb" data-pagefind-ignore>',
+          "  " + back_link(up, "the series") + f'<a href="{up}">Home</a><span>/</span>'
+          f'<span aria-current="page">{e(P["title"])}</span>', "</nav>",
+          '<header class="t-head wrap">',
+          f'  <p class="eyebrow"><span>{e(P["kicker"])}</span></p>',
+          f'  <h1>{title_html(P["heading"], P.get("em"))}</h1>',
+          f'  <p class="tagline">{rich(b, P["dek"])}</p>',
+          f'  <p class="updated">Last updated <time datetime="{P["updated"]}">{long_date(P["updated"])}</time></p>',
+          "</header>",
+          '<div class="wrap"><article class="t-text doc">']
+    for heading, body in P["sections"]:
+        w.append(f'  <section id="{slug(heading)}">')
+        w.append(f"    <h2>{e(heading)}</h2>")
+        for part in body:
+            if isinstance(part, str):
+                w.append(f"    <p>{rich(b, part)}</p>")
+            else:
+                tag, items = ("ol", part["ol"]) if isinstance(part, dict) else ("ul", part)
+                w.append(f"    <{tag}>" + "".join(f"<li>{rich(b, x)}</li>" for x in items) + f"</{tag}>")
+        w.append("  </section>")
+    others = [Q for Q in load_policies() if Q["key"] != P["key"]]
+    w += ['  <nav class="doc-more" aria-label="More about the series">'
+          + " · ".join(f'<a href="{up}{Q["path"]}">{e(Q["title"])}</a>' for Q in others) + "</nav>",
+          "</article></div>", "</main>"]
+    w += site_footer(b, up)
+    return "\n".join(w)
+
+
 # ---------------------------------------------------------------- search, 404, sitemap
 
 def site_path(b):
@@ -979,7 +1056,8 @@ def sitemap(b, texts):
     urls += [b.SITE_URL + targets[k][0] for k in sorted(load_extras()) if k in targets]
     if texts:
         urls.append(f"{b.SITE_URL}search/")
-    body = "".join(f"  <url><loc>{e(u)}</loc></url>\n" for u in urls)
+    urls += [b.SITE_URL + P["path"] for P in load_policies()]
+    body ="".join(f"  <url><loc>{e(u)}</loc></url>\n" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>")
 
@@ -1110,6 +1188,8 @@ def build(b):
                      plain(X["dek"]), f"DOI {doi}" if doi else "Knowledge Sprint Series", X["accent"]))
     social_cards(b, jobs)
     write_html(b, "docs/search/index.html", search_page(b))
+    for P in load_policies():
+        write_html(b, f"docs/{P['path']}index.html", policy_page(b, P))
     write_html(b, "docs/404.html", not_found_page(b))
     b.write("docs/sitemap.xml", sitemap(b, texts))
     run_pagefind(b)

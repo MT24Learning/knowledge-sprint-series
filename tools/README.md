@@ -41,6 +41,10 @@ Every phase from 1 to 15 has its texts, and so do the milestone overview and the
 3. Measure the regions: where each part sits on the 2160 × 2700 image, in pixels. The page lights the part of the image whose text is being read.
 4. Rebuild and run `build.py --check`, which also checks that each phase with texts has all its pages and images, that its sprints match `series_data.py` and that every source has an `https` link.
 
+## Guide and policy pages
+
+The website's guide, privacy policy, terms of use and code of conduct are written in [`texts/policies.py`](texts/policies.py) and built by `pages.py` into `docs/guide/`, `docs/privacy/`, `docs/terms/` and `docs/code-of-conduct/`, linked from every page's footer together with the series' email address (`EMAIL` in `build.py`). To change a policy, edit its text, update `UPDATED` and rebuild.
+
 ## Requirements
 
 Python 3.10 or later, Pillow, and Pagefind for the site search (`pip install 'pagefind[bin]==1.6.0'`). The icons are inlined from [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT, [`icons.py`](icons.py); licence in `docs/licenses/bootstrap-icons.txt`). The "next phase" tile is rendered with Playwright and Chromium; its two fonts (Space Grotesk and JetBrains Mono, SIL Open Font License) are fetched from the Google Fonts repository on first use. `website.py` also writes `docs/googlebeb5077fc7b2b43a.html`, the Google Search Console ownership file for the site; it must stay in place.
