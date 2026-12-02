@@ -164,6 +164,10 @@ The code of Phases 1–14 is archived on Zenodo as one record, DOI [10.5281/zeno
 
 Copyright © 2026 Mohammed Tahri (MT24).
 
+## Using the series
+
+The [guide](https://mt24learning.github.io/knowledge-sprint-series/guide/), the [terms of use](https://mt24learning.github.io/knowledge-sprint-series/terms/) (including how the series is made), the [privacy policy](https://mt24learning.github.io/knowledge-sprint-series/privacy/) and the [code of conduct](https://mt24learning.github.io/knowledge-sprint-series/code-of-conduct/) are on the website. Questions and corrections: [mt24learning.support@gmail.com](mailto:mt24learning.support@gmail.com) or an issue in this repository.
+
 ## Integrity
 
 Every image is kept at full resolution, as published. [`CHECKSUMS.sha256`](CHECKSUMS.sha256) lists the SHA-256 digest of each one, and of each code file, so you can confirm that a copy is unchanged:
