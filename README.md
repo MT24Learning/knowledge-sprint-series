@@ -166,7 +166,7 @@ Copyright © 2026 Mohammed Tahri (MT24).
 
 ## Using the series
 
-The [guide](https://mt24learning.github.io/knowledge-sprint-series/guide/), the [terms of use](https://mt24learning.github.io/knowledge-sprint-series/terms/) (including how the series is made), the [privacy policy](https://mt24learning.github.io/knowledge-sprint-series/privacy/) and the [code of conduct](https://mt24learning.github.io/knowledge-sprint-series/code-of-conduct/) are on the website. Questions and corrections: [mt24learning.support@gmail.com](mailto:mt24learning.support@gmail.com) or an issue in this repository.
+The [guide](https://mt24learning.github.io/knowledge-sprint-series/guide/), the [terms of use](https://mt24learning.github.io/knowledge-sprint-series/terms/) (including how the series is made), the [privacy policy](https://mt24learning.github.io/knowledge-sprint-series/privacy/), the [code of conduct](https://mt24learning.github.io/knowledge-sprint-series/code-of-conduct/) and the [accessibility statement](https://mt24learning.github.io/knowledge-sprint-series/accessibility/) are on the website. Questions and corrections: [mt24learning.support@gmail.com](mailto:mt24learning.support@gmail.com) or an issue in this repository.
 
 ## Integrity
 

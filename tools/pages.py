@@ -249,15 +249,15 @@ def site_header(b, up):
     """The header of every page: brand, search field, section links, GitHub."""
     home = up or "./"
     w = ['<header class="site">', '  <div class="bar wrap">',
-         f'    <a class="brand" href="{home}" aria-label="Knowledge Sprint Series, home">',
+         f'    <a class="brand" href="{home}">',
          f'      <img src="{up}img/brand/mt24-badge.svg" width="40" height="40" alt="">',
-         '      <span><b>Knowledge Sprint Series</b><small>MT24 Learning</small></span>', "    </a>",
+         '      <span><b>Knowledge Sprint Series</b> <small>MT24 Learning</small><span class="sr-only"> (home)</span></span>',
+         "    </a>",
          f'    <form class="hsearch" action="{up}search/" method="get" role="search">',
          f'      <label for="hq" class="hs-icon" title="Search the series">{icon("search")}'
          '<span class="sr-only">Search the series</span></label>',
          '      <input id="hq" name="q" type="search" placeholder="Search the series" autocomplete="off" '
          'enterkeyhint="search" spellcheck="false">',
-         '      <kbd aria-hidden="true" title="Press / to search">/</kbd>',
          "    </form>",
          '    <nav aria-label="Sections">']
     for href, label in NAV:
@@ -330,8 +330,10 @@ def road(b, texts, current):
         for s in p["sprints"]:
             by_n[s["n"]] = (p, s)
     done = len(by_n)
-    w = [f'<div class="road" role="img" aria-label="Sprint {current} of {b.TOTAL_SPRINTS}; '
-         f'{done} of {b.TOTAL_SPRINTS} published">']
+    # The cells are a picture for sighted readers: screen readers get one sentence instead,
+    # and the mouse shortcuts inside stay out of the tab order.
+    w = [f'<div class="road"><span class="sr-only">Sprint {current} of {b.TOTAL_SPRINTS}; '
+         f'{done} of {b.TOTAL_SPRINTS} published.</span>']
     for n in range(1, b.TOTAL_SPRINTS + 1):
         cls = ["cell"]
         if n in starts and n > 1:
@@ -345,7 +347,7 @@ def road(b, texts, current):
         if p and p["n"] in texts and n != current:
             w.append(f'<a class="{" ".join(cls)}" href="../{n}/" title="{e(label)}" aria-hidden="true" tabindex="-1"></a>')
         else:
-            w.append(f'<span class="{" ".join(cls)}" title="{e(label)}"></span>')
+            w.append(f'<span class="{" ".join(cls)}" title="{e(label)}" aria-hidden="true"></span>')
     w.append("</div>")
     return "".join(w)
 
@@ -922,7 +924,7 @@ def load_policies():
     spec = importlib.util.spec_from_file_location("texts_policies", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return [dict(P, updated=mod.UPDATED) for P in mod.PAGES]
+    return [dict(P, updated=P.get("updated", mod.UPDATED)) for P in mod.PAGES]
 
 
 def rich(b, text):
@@ -1019,6 +1021,8 @@ def search_page(b):
           f"    var ui = new PagefindUI({{ element: '#search', baseUrl: '{base}', showSubResults: true, showImages: true,",
           "      resetStyles: true,",
           "      translations: { placeholder: 'Search sprints, claims, numbers, authors…' } });",
+          "    var input = document.querySelector('#search input');",
+          "    if (input) input.setAttribute('aria-label', 'Search the series');",
           "    var q = new URLSearchParams(location.search).get('q');",
           "    if (q) ui.triggerSearch(q);",
           "  });",
