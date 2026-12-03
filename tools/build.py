@@ -516,8 +516,9 @@ def readme():
         "## Using the series",
         "",
         f"The [guide]({SITE_URL}guide/), the [terms of use]({SITE_URL}terms/) (including how the series is made), "
-        f"the [privacy policy]({SITE_URL}privacy/) and the [code of conduct]({SITE_URL}code-of-conduct/) are on the "
-        f"website. Questions and corrections: [{EMAIL}](mailto:{EMAIL}) or an issue in this repository.",
+        f"the [privacy policy]({SITE_URL}privacy/), the [code of conduct]({SITE_URL}code-of-conduct/) and the "
+        f"[accessibility statement]({SITE_URL}accessibility/) are on the website. Questions and corrections: "
+        f"[{EMAIL}](mailto:{EMAIL}) or an issue in this repository.",
         "",
         "## Integrity",
         "",

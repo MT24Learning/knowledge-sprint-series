@@ -126,7 +126,7 @@ def render(b, texts=None, extras=None):
     w('        <a class="btn ghost" href="#phases">Browse the phases</a>')
     w("      </div>")
     w("    </div>")
-    w('    <div class="fan" aria-label="The three latest phase summaries">')
+    w('    <div class="fan" role="group" aria-label="The three latest phase summaries">')
     for k, p in enumerate(phases[-3:]):
         w(f'      <a class="fan-{k}" href="{page_url(p)}"><img src="{thumb(p)}" width="520" height="650" '
           f'alt="Phase {p["n"]} summary: {e(p["title"])}"></a>')

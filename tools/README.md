@@ -43,7 +43,7 @@ Every phase from 1 to 15 has its texts, and so do the milestone overview and the
 
 ## Guide and policy pages
 
-The website's guide, privacy policy, terms of use and code of conduct are written in [`texts/policies.py`](texts/policies.py) and built by `pages.py` into `docs/guide/`, `docs/privacy/`, `docs/terms/` and `docs/code-of-conduct/`, linked from every page's footer together with the series' email address (`EMAIL` in `build.py`). To change a policy, edit its text, update `UPDATED` and rebuild.
+The website's guide, privacy policy, terms of use, code of conduct and accessibility statement are written in [`texts/policies.py`](texts/policies.py) and built by `pages.py` into `docs/guide/`, `docs/privacy/`, `docs/terms/`, `docs/code-of-conduct/` and `docs/accessibility/`, linked from every page's footer together with the series' email address (`EMAIL` in `build.py`). To change a policy, edit its text, set its `updated` date (or `UPDATED`, for all of them) and rebuild. The accessibility statement reports a test of the site: when pages change in ways that could affect it, run the checks again and update the statement.
 
 ## Requirements
 

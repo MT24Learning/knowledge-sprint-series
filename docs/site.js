@@ -44,20 +44,41 @@
   });
 })();
 
-// Header search: "/" focuses the field; on the search page the field shows the current query.
+// Wide code and citation boxes scroll sideways: when one does, it joins the tab order
+// so a keyboard user can reach it and scroll it with the arrow keys (WCAG 2.1.1).
+(function () {
+  var boxes = document.querySelectorAll("pre");
+  var name = function (pre) {
+    if (pre.classList.contains("output")) return "Output";
+    if (pre.closest(".cite-box") || pre.id === "citation") return "Citation";
+    return "Code";
+  };
+  var fit = function () {
+    boxes.forEach(function (pre) {
+      var wide = pre.scrollWidth > pre.clientWidth + 1;
+      if (wide && !pre.hasAttribute("data-scrolls")) {
+        pre.setAttribute("data-scrolls", "");
+        pre.tabIndex = 0;
+        pre.setAttribute("role", "region");
+        pre.setAttribute("aria-label", name(pre) + ", scrolls sideways");
+      } else if (!wide && pre.hasAttribute("data-scrolls")) {
+        ["data-scrolls", "tabindex", "role", "aria-label"].forEach(function (a) { pre.removeAttribute(a); });
+      }
+    });
+  };
+  fit();
+  window.addEventListener("load", fit);
+  var timer;
+  window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(fit, 150); });
+})();
+
+// Header search: on the search page the field shows the current query.
+// (No single-key shortcut: WCAG 2.1.4 asks that such shortcuts can be turned off.)
 (function () {
   var field = document.getElementById("hq");
   if (!field) return;
   var q = new URLSearchParams(location.search).get("q");
   if (q && /\/search\/?$/.test(location.pathname)) field.value = q;
-  document.addEventListener("keydown", function (ev) {
-    if (ev.key !== "/" || ev.ctrlKey || ev.metaKey || ev.altKey) return;
-    var t = ev.target;
-    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
-    ev.preventDefault();
-    field.focus();
-    field.select();
-  });
 })();
 
 // Back controls: go back in history when the visitor came from this site, else to the parent page.

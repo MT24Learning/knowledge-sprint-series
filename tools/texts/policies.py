@@ -1,8 +1,9 @@
-"""The website's policy pages: how to use the series, privacy, terms of use and code of conduct.
+"""The website's policy pages: how to use the series, privacy, terms of use, code of conduct and accessibility.
 
 Each page is a list of sections. A section body is a list of paragraphs (str), bullet lists (list) and
 numbered lists ({"ol": [...]}). Text takes **bold**, *italic*, `code` and [links](url); {site}, {repo},
 {zenodo}, {cc} and {email} are filled in by tools/pages.py. Change a page here and rebuild.
+A page's "updated" date, when given, replaces UPDATED for that page alone.
 """
 
 UPDATED = "2026-12-02"
@@ -11,6 +12,7 @@ PAGES = [
     {
         "key": "guide",
         "path": "guide/",
+        "updated": "2026-12-03",
         "title": "How to Use the Series",
         "heading": "How to use the series",
         "em": "use",
@@ -72,7 +74,8 @@ PAGES = [
             ]),
             ("Accessibility", [
                 "The text of every image is written out on its page, so it can be read by a screen reader, enlarged, "
-                "translated or searched.",
+                "translated or searched. What the website does for accessibility, and what it does not do yet, is "
+                "set out in the [Accessibility Statement]({site}accessibility/).",
             ]),
             ("Questions and corrections", [
                 "Write to {email}, or open an issue on [GitHub]({repo}/issues). How errors are handled is set out in "
@@ -233,6 +236,84 @@ PAGES = [
             ("Enforcement", [
                 "Depending on the case, the author may ask for a change, hide or remove a comment, or block a person "
                 "from the repository and the series' accounts.",
+            ]),
+        ],
+    },
+    {
+        "key": "accessibility",
+        "path": "accessibility/",
+        "updated": "2026-12-03",
+        "title": "Accessibility Statement",
+        "heading": "Accessibility statement",
+        "em": "Accessibility",
+        "kicker": "Accessibility",
+        "dek": "The series is meant to be read by everyone, including people who use a screen reader, a keyboard or "
+               "screen magnification. This page says what the website does, what it does not do yet, and how to ask "
+               "for help.",
+        "sections": [
+            ("Standard and status", [
+                "The website aims to meet the "
+                "[Web Content Accessibility Guidelines (WCAG) 2.2](https://www.w3.org/TR/WCAG22/) at Level AA.",
+                "It is **partially conformant** with WCAG 2.2 Level AA: most of it meets the standard, and the parts "
+                "that do not yet are listed below under Known limitations.",
+            ]),
+            ("What the website does", [
+                [
+                    "**Text for every image.** Each sprint and each phase summary is a portrait infographic, and its "
+                    "page carries the full text of the image as real text: headings, lists, numbers, figures and "
+                    "sources. Each image has a short text alternative that says where that full text is. Images that "
+                    "only decorate are hidden from screen readers.",
+                    "**Full-resolution images.** Every image can also be opened at full resolution, 2160 × 2700 "
+                    "pixels, for magnification.",
+                    "**Structure.** Pages declare their language (English) and use headings in order, landmarks "
+                    "(header, navigation, main content, footer) and breadcrumbs.",
+                    "**Keyboard.** The whole website works with the keyboard alone, with a visible focus outline, and "
+                    "it sets no single-key shortcuts that could fire by accident. A skip link at the top of each page "
+                    "leads past the header.",
+                    "**Code as text.** Code and the output it prints are text, not pictures, with a copy button. A code "
+                    "box too wide for the screen can be reached with the Tab key and scrolled with the arrow keys.",
+                    "**Zoom and small screens.** Pages reflow to a width of 320 pixels, the width of a 1280-pixel "
+                    "screen zoomed to 400 %, without sideways scrolling, except inside wide code boxes.",
+                    "**Colour.** Text meets the WCAG contrast ratios against its background: 4.5:1 for normal text and "
+                    "3:1 for large text. Links inside sentences are underlined, so they do not depend on colour alone.",
+                    "**Motion.** The few animations are short, and they switch off when your device asks for reduced "
+                    "motion. Nothing flashes.",
+                    "**No scripts needed to read.** Every page can be read with JavaScript turned off. Only the search "
+                    "needs it.",
+                ],
+            ]),
+            ("Known limitations", [
+                [
+                    "**Text inside the images.** The infographics are pictures: a screen reader cannot read the text "
+                    "in them, and some of it is small. The text page of each image holds the same content and is the "
+                    "version to use.",
+                    "**Archived PDFs on Zenodo.** In each phase's PDF, the sprint and summary pages are the published "
+                    "images, so a screen reader cannot read them there. The text pages on this website carry the same "
+                    "content.",
+                    "**One colour scheme.** The website has a single dark colour scheme. There is no light version yet.",
+                    "**Not yet tested by assistive-technology users.** The checks so far are automated and manual "
+                    "(see below). The website has not yet been tested by people who use screen readers, so their "
+                    "reports are especially welcome.",
+                ],
+            ]),
+            ("How this was checked", [
+                "The website was assessed by the author on 3 December 2026 (a self-evaluation). Representative pages "
+                "(home, phase, sprint, code, milestone, search and policy pages) were tested with "
+                "[axe-core](https://github.com/dequelabs/axe-core) 4.14 against the WCAG 2.2 Level A and AA rules, "
+                "and checked by hand for keyboard use, visible focus, text contrast and reflow at 320 pixels. The "
+                "issues found were fixed before this statement was published.",
+            ]),
+            ("Scope", [
+                "This statement covers this website. GitHub, Zenodo, DOI pages, ORCID and social networks are run by "
+                "others, under their own accessibility policies. Posts on social networks are images; their full text "
+                "is on this website.",
+            ]),
+            ("Feedback and other formats", [
+                "If any part of the series is hard for you to use, or you need its content in another form, such as "
+                "the text of a phase's PDF, write to {email} or open an issue on [GitHub]({repo}/issues). Say which "
+                "page and what got in the way.",
+                "Every report is answered by email. A confirmed barrier is fixed on the website, and this statement is "
+                "updated with its date.",
             ]),
         ],
     },

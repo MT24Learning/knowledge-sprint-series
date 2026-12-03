@@ -80,22 +80,16 @@ header nav a.gh { color: var(--text); border: 1px solid var(--line-2); margin-le
 .hsearch:focus-within .hs-icon { color: var(--cyan); }
 .hsearch input {
   flex: 1 1 auto; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--text);
-  font: 400 15px/1 var(--sans); padding: 0 6px 0 0;
+  font: 400 15px/1 var(--sans); padding: 0 16px 0 0;
 }
 .hsearch input::placeholder { color: var(--soft); }
 .hsearch input::-webkit-search-cancel-button { filter: invert(.7); }
-.hsearch kbd {
-  margin-right: 10px; font: 600 11px/1 var(--mono); color: var(--soft); border: 1px solid var(--line-2); border-radius: 5px;
-  padding: 3px 6px; background: rgba(147, 166, 196, .08);
-}
-.hsearch:focus-within kbd { display: none; }
 @media (max-width: 1080px) { header nav a[href$="#follow"], header nav a[href$="#cite"] { display: none; } }
 @media (max-width: 860px) {
   .hsearch { order: 2; flex: 0 0 auto; width: 40px; margin-left: auto; }
-  .hsearch kbd { display: none; }
   .hsearch input { width: 0; padding: 0; opacity: 0; }
   .hsearch:focus-within { width: 100%; flex-basis: 100%; order: 3; }
-  .hsearch:focus-within input { width: auto; padding: 0 6px 0 0; opacity: 1; }
+  .hsearch:focus-within input { width: auto; padding: 0 16px 0 0; opacity: 1; }
   header nav { order: 4; }
   header nav a[href$="#follow"], header nav a[href$="#cite"] { display: inline; }
 }
@@ -220,8 +214,8 @@ header nav a.gh { color: var(--text); border: 1px solid var(--line-2); margin-le
 .card h3 a:hover { text-decoration: underline; text-decoration-color: var(--cyan); text-underline-offset: 4px; }
 .card .line { font: italic 400 16px/1.5 var(--serif); color: var(--muted); margin-bottom: 16px; }
 .card .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; font: 500 12px/1.4 var(--mono); color: var(--soft); padding-top: 14px; border-top: 1px dashed var(--line); }
-.doi { color: #6FB0FF; text-decoration: none; }
-.doi:hover { text-decoration: underline; }
+.doi { color: #6FB0FF; text-decoration: underline; text-decoration-color: rgba(111, 176, 255, .45); text-underline-offset: 3px; }
+.doi:hover { text-decoration-color: currentColor; }
 .card.milestone { border-color: rgba(34, 230, 212, .35); }
 .card.milestone .meta span:first-child { color: var(--teal); }
 .card.next { border-style: dashed; border-color: var(--line-2); background: transparent; }
@@ -300,6 +294,9 @@ footer.site { border-top: 1px solid var(--line); padding: 30px 0 36px; color: va
 .foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
 footer.site a { color: var(--muted); text-decoration: none; }
 footer.site a:hover { color: var(--text); text-decoration: underline; }
+/* links inside footer sentences carry an underline, so they do not rely on colour alone (WCAG 1.4.1) */
+footer.site .foot-row a { text-decoration: underline; text-decoration-color: rgba(164, 179, 204, .4); text-underline-offset: 3px; }
+footer.site .foot-row a:hover { text-decoration-color: currentColor; }
 
 /* ---------------------------------------------------------------- motion */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
@@ -613,7 +610,7 @@ body.scrolled .back-float { opacity: 1; transform: none; pointer-events: auto; }
 .doc p + p, .doc p + ul, .doc p + ol, .doc ul + p, .doc ol + p { margin-top: 12px; }
 .doc ul, .doc ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
 .doc li::marker { color: var(--cyan); }
-.doc a { color: var(--cyan); text-underline-offset: 3px; }
+.doc a { color: var(--cyan); text-underline-offset: 3px; overflow-wrap: anywhere; }
 .doc code { font: 500 .88em/1.4 var(--mono); background: var(--navy); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
 .doc-more { margin-top: 12px; padding-top: 22px; border-top: 1px solid var(--line); font: 500 14px/1.6 var(--mono); color: var(--soft); }
 .doc-more a { color: var(--muted); }
