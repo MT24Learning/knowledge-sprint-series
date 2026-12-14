@@ -451,6 +451,8 @@ body.scrolled .back-float { opacity: 1; transform: none; pointer-events: auto; }
   padding-top: 12px; border-top: 1px dashed var(--line-2); font: italic 400 16px/1.5 var(--serif); color: var(--muted);
 }
 .t-card.claim { background: linear-gradient(180deg, rgba(255, 106, 90, .07), transparent 60%), var(--navy); }
+.stamp.holds { color: #f0c05a; border-color: #f0c05a; background: rgba(240, 192, 90, .08); }
+.t-card.claim.holds { background: linear-gradient(180deg, rgba(240, 192, 90, .07), transparent 60%), var(--navy); }
 
 /* Try It */
 .t-try { min-width: 0; padding: 22px; border-radius: var(--radius); background: #030b1d; border: 1px solid var(--line); border-top: 4px solid #f5b94a; }
@@ -524,6 +526,7 @@ body.scrolled .back-float { opacity: 1; transform: none; pointer-events: auto; }
 .misread li { padding: 14px 0; border-top: 1px dashed var(--line-2); }
 .misread .struck { font: italic 400 17px/1.45 var(--serif); color: #ff9b8f; }
 .misread s { text-decoration-thickness: 1.5px; }
+.misread .struck.holds { color: #f0c05a; text-decoration: underline dotted 1.5px; text-underline-offset: 4px; }
 .misread .ok { font: 700 12.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); margin-right: 6px; }
 .misread .by { margin-top: 4px; font: italic 400 15px/1.4 var(--serif); color: var(--soft); }
 .issue { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }

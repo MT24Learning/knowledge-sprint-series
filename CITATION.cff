@@ -72,3 +72,6 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.24387974
     description: "Phase 15: Structured Claims & Ground Truth (Sprints 45–48), version 1.0"
+  - type: doi
+    value: 10.5281/zenodo.25205620
+    description: "Phase 16: Causality & Information Theory (Sprints 49–53), version 1.0"
