@@ -1,4 +1,4 @@
-<sub>[← Phase 14](../phase-14-ai-security-and-robustness/README.md) · [All phases](../../README.md)</sub>
+<sub>[← Phase 14](../phase-14-ai-security-and-robustness/README.md) · [All phases](../../README.md) · [Phase 16 →](../phase-16-causality-and-information-theory/README.md)</sub>
 
 # Phase 15 · Structured Claims & Ground Truth
 
@@ -82,4 +82,4 @@ This DOI points to version 1.0, the edition archived as first published. To cite
 
 ---
 
-<sub>[← Phase 14](../phase-14-ai-security-and-robustness/README.md) · [All phases](../../README.md)</sub>
+<sub>[← Phase 14](../phase-14-ai-security-and-robustness/README.md) · [All phases](../../README.md) · [Phase 16 →](../phase-16-causality-and-information-theory/README.md)</sub>

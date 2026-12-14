@@ -1,0 +1,11 @@
+# Phase 16 code, tested with Python 3.13.18.
+# Sprints 49 and 50 use the Python standard library only.
+# Sprint 51
+numpy==2.5.3
+pandas==3.0.5
+statsmodels==0.15.0
+causaldata==0.1.5
+# Sprint 52 (then once: nltk.download("gutenberg"), see README)
+nltk==3.10.4
+# Sprint 53 (also uses numpy and pandas above)
+vega_datasets==0.9.0

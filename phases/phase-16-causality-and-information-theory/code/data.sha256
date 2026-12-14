@@ -1,0 +1,10 @@
+# Phase 16 data. Sprints 49 and 50 carry their counts in the code.
+# Sprints 51 and 53: paths inside the environment's site-packages folder (files of the pinned wheels).
+# Sprint 51: causaldata 0.1.5 (PyPI)
+e4a64e4436c2c178f47d6c82a371d20f1596b82b44862ce24bf13c71ac797339  causaldata/nsw_mixtape/nsw_mixtape.dta
+1345a61d4f4f6ab84abd475906a86671b969b278a8ef0e96d8e8ba8e3c3556e1  causaldata/cps_mixtape/cps_mixtape.dta
+# Sprint 53: vega_datasets 0.9.0 (PyPI)
+62f0609f787158128aa2bd102967173a4953122dd4f872bf1d502cae1037df0b  vega_datasets/_data/seattle-weather.csv
+# Sprint 52: paths inside the NLTK data folder (~/nltk_data); nltk_data commit 550b6625bcef1f2abff2ff770a5a0d272c9c6b2a
+2d3c3ab548c653944310f37f536443ec85d0a0ad855fcae217a0c9efdce2d611  corpora/gutenberg.zip
+dc2466ee3c2e6e2ea1f86233d142e4b5578fdc1d6f0ca657bee7572202a980c7  corpora/gutenberg/melville-moby_dick.txt

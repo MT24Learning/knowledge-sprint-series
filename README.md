@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="#phases"><img src="https://img.shields.io/badge/phases%20archived-15%20of%2027-0B9C93?style=flat-square" alt="phases archived: 15 of 27"></a>
-  <a href="#every-sprint"><img src="https://img.shields.io/badge/sprints-48%20of%2090-2A7CF6?style=flat-square" alt="sprints: 48 of 90"></a>
+  <a href="#phases"><img src="https://img.shields.io/badge/phases%20archived-16%20of%2027-0B9C93?style=flat-square" alt="phases archived: 16 of 27"></a>
+  <a href="#every-sprint"><img src="https://img.shields.io/badge/sprints-53%20of%2090-2A7CF6?style=flat-square" alt="sprints: 53 of 90"></a>
   <a href="https://zenodo.org/communities/mt24-learning"><img src="https://img.shields.io/badge/archive-Zenodo-1682D4?style=flat-square" alt="archive: Zenodo"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC%20BY--NC--SA%204.0-061127?style=flat-square" alt="licence: CC BY-NC-SA 4.0"></a>
 </p>
@@ -15,9 +15,9 @@
 
 This series is an entry point, not a full course. Each sprint opens a field that stands on its own, with its own textbooks, methods and open questions, and no set of images can cover it. The trusted sources on every sprint are where the real study continues.
 
-This repository is the browsable index of the series: every published sprint, every phase summary and the DOI of each phase's archived edition. The permanent, citable archive lives on Zenodo, in the [MT24 Learning community](https://zenodo.org/communities/mt24-learning). The same index is also published as a website: [mt24learning.github.io/knowledge-sprint-series](https://mt24learning.github.io/knowledge-sprint-series/). On the website, every image of Phases 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 is also written out as text, page by page, with a [search](https://mt24learning.github.io/knowledge-sprint-series/search/) across it.
+This repository is the browsable index of the series: every published sprint, every phase summary and the DOI of each phase's archived edition. The permanent, citable archive lives on Zenodo, in the [MT24 Learning community](https://zenodo.org/communities/mt24-learning). The same index is also published as a website: [mt24learning.github.io/knowledge-sprint-series](https://mt24learning.github.io/knowledge-sprint-series/). On the website, every image of Phases 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 is also written out as text, page by page, with a [search](https://mt24learning.github.io/knowledge-sprint-series/search/) across it.
 
-**Progress:** 15 of 27 phases archived, 48 of 90 sprints (53%).
+**Progress:** 16 of 27 phases archived, 53 of 90 sprints (59%).
 
 ## Phases
 
@@ -50,7 +50,10 @@ This repository is the browsable index of the series: every published sprint, ev
   <tr>
     <td align="center" valign="top" width="33%"><a href="code-availability/README.md"><img src="assets/thumbs/code-01-14.jpg" width="260" alt="Code Availability Statement for Phases 1 to 14"></a><br><a href="code-availability/README.md"><b>Code</b> · Code Availability Statement</a><br><sub>Phases 1–14</sub></td>
     <td align="center" valign="top" width="33%"><a href="phases/phase-15-structured-claims-and-ground-truth/README.md"><img src="assets/thumbs/phase-15.jpg" width="260" alt="Phase 15 summary: Structured Claims & Ground Truth"></a><br><a href="phases/phase-15-structured-claims-and-ground-truth/README.md"><b>Phase 15</b> · Structured Claims & Ground Truth</a><br><sub>Sprints 45–48</sub></td>
-    <td align="center" valign="top" width="33%"><img src="assets/thumbs/next-phase.jpg" width="260" alt="Phase 16, coming next"><br><b>Phase 16</b> · Causality & Information Theory<br><sub>Coming next</sub></td>
+    <td align="center" valign="top" width="33%"><a href="phases/phase-16-causality-and-information-theory/README.md"><img src="assets/thumbs/phase-16.jpg" width="260" alt="Phase 16 summary: Causality & Information Theory"></a><br><a href="phases/phase-16-causality-and-information-theory/README.md"><b>Phase 16</b> · Causality & Information Theory</a><br><sub>Sprints 49–53</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="33%"><img src="assets/thumbs/next-phase.jpg" width="260" alt="Phase 17, coming next"><br><b>Phase 17</b> · Knowledge Graphs & Constraints<br><sub>Coming next</sub></td>
   </tr>
 </table>
 
@@ -71,13 +74,14 @@ This repository is the browsable index of the series: every published sprint, ev
 | 13 | [Semantic Search & Retrieval](phases/phase-13-semantic-search-and-retrieval/README.md) | 39–41 | 27 October 2026 | [10.5281/zenodo.24012904](https://doi.org/10.5281/zenodo.24012904) |
 | 14 | [AI Security & Robustness](phases/phase-14-ai-security-and-robustness/README.md) | 42–44 | 7 November 2026 | [10.5281/zenodo.24142098](https://doi.org/10.5281/zenodo.24142098) |
 | 15 | [Structured Claims & Ground Truth](phases/phase-15-structured-claims-and-ground-truth/README.md) | 45–48 | 17 November 2026 | [10.5281/zenodo.24387974](https://doi.org/10.5281/zenodo.24387974) |
+| 16 | [Causality & Information Theory](phases/phase-16-causality-and-information-theory/README.md) | 49–53 | 25 November 2026 | [10.5281/zenodo.25205620](https://doi.org/10.5281/zenodo.25205620) |
 
-Phase 16, *Causality & Information Theory* (Sprints 49–53), comes next. A phase joins this repository after all of its images are public and its edition is archived on Zenodo.
+Phase 17, *Knowledge Graphs & Constraints* (Sprints 54–58), comes next. A phase joins this repository after all of its images are public and its edition is archived on Zenodo.
 
 ## Every sprint
 
 <details>
-<summary>All 48 published sprints, in order</summary>
+<summary>All 53 published sprints, in order</summary>
 
 | Sprint | Title | Phase |
 | ---: | --- | --- |
@@ -129,6 +133,11 @@ Phase 16, *Causality & Information Theory* (Sprints 49–53), comes next. A phas
 | 46 | [Ground Truth Is a Human Judgement: Measuring Agreement](phases/phase-15-structured-claims-and-ground-truth/README.md#sprint-4690--ground-truth-is-a-human-judgement-measuring-agreement) | 15 · Structured Claims & Ground Truth |
 | 47 | [Checking a Claim Against Evidence](phases/phase-15-structured-claims-and-ground-truth/README.md#sprint-4790--checking-a-claim-against-evidence) | 15 · Structured Claims & Ground Truth |
 | 48 | [Building a Verified Reference Set](phases/phase-15-structured-claims-and-ground-truth/README.md#sprint-4890--building-a-verified-reference-set) | 15 · Structured Claims & Ground Truth |
+| 49 | [Correlation, Independence & Causal Graphs](phases/phase-16-causality-and-information-theory/README.md#sprint-4990--correlation-independence--causal-graphs) | 16 · Causality & Information Theory |
+| 50 | [Confounding & Simpson's Paradox](phases/phase-16-causality-and-information-theory/README.md#sprint-5090--confounding--simpsons-paradox) | 16 · Causality & Information Theory |
+| 51 | [Identifying a Causal Effect from Observational Data](phases/phase-16-causality-and-information-theory/README.md#sprint-5190--identifying-a-causal-effect-from-observational-data) | 16 · Causality & Information Theory |
+| 52 | [Entropy: Measuring Uncertainty in Bits](phases/phase-16-causality-and-information-theory/README.md#sprint-5290--entropy-measuring-uncertainty-in-bits) | 16 · Causality & Information Theory |
+| 53 | [Mutual Information: Dependence Beyond Correlation](phases/phase-16-causality-and-information-theory/README.md#sprint-5390--mutual-information-dependence-beyond-correlation) | 16 · Causality & Information Theory |
 
 </details>
 

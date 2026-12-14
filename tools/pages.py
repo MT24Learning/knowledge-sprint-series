@@ -526,15 +526,16 @@ def figure_words(fig):
 
 
 def card(c):
+    holds = " holds" if c.get("holds") else ""  # a claim that holds only with its conditions (Sprint 52)
     if c.get("claim"):
-        stamp = f'<span class="stamp" data-pagefind-ignore>{e(c["tag"])}</span>'
+        stamp = f'<span class="stamp{holds}" data-pagefind-ignore>{e(c["tag"])}</span>'
     elif c.get("tag"):
         stamp = f'<span class="tag" data-pagefind-ignore>{e(c["tag"])}</span>'
     else:
         stamp = ""
     key = card_key(c)
     chip = f'<span class="key" data-pagefind-ignore>{e(c["no"])}</span> ' if c["no"] else ""
-    w = [f'      <section class="t-card{" claim" if c.get("claim") else ""}" aria-labelledby="card-{key}" '
+    w = [f'      <section class="t-card{" claim" + holds if c.get("claim") else ""}" aria-labelledby="card-{key}" '
          f'data-spot="{key}">',
          f'        <h2 id="card-{key}">{chip}<span class="h">{md(c["title"])}</span> {stamp}</h2>']
     if c.get("text"):
@@ -759,8 +760,12 @@ def journal_body(b, texts, p, up):
           '    <section class="misread" aria-labelledby="misreadings" data-spot="misreadings">',
           f'      <h2 id="misreadings"><span class="sec" data-pagefind-ignore>2</span> {e(S.get("misreadings_title", "Common Misreadings, Checked"))}</h2>',
           "      <ol>"]
-    for claim, checked, src in S["misreadings"]:
-        w.append(f'        <li><p class="struck"><s>“{md(claim)}”</s></p><p><b class="ok">Checked</b> {md(checked)}</p>'
+    for claim, checked, src, *rest in S["misreadings"]:  # rest == ["holds"]: the claim holds with its conditions
+        if rest == ["holds"]:
+            head = f'<p class="struck holds">“{md(claim)}”</p><p><b class="ok">Checked · Holds</b> {md(checked)}</p>'
+        else:
+            head = f'<p class="struck"><s>“{md(claim)}”</s></p><p><b class="ok">Checked</b> {md(checked)}</p>'
+        w.append(f'        <li>{head}'
                  + (f'<p class="by">{md(src)}</p>' if src else "") + "</li>")
     w += ["      </ol>", "    </section>"]
     w += issue_cards(b, texts, p, up, "In This Issue", "issue")
