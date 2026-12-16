@@ -22,6 +22,7 @@ import tokenize
 from html import escape
 
 from icons import SOCIAL_ICON, icon
+import lab_data
 
 PAGEFIND = "1.6.0"
 TEXTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "texts")
@@ -241,8 +242,8 @@ def head(b, *, title, description, path, image, image_size, depth, jsonld, kind=
     return w
 
 
-NAV = [("#phases", "Phases"), ("#results", "Results"), ("#sprint", "How it works"), ("#cite", "Cite"),
-       ("#follow", "Follow")]
+NAV = [("#phases", "Phases"), ("lab/", "MT24 Lab"), ("#results", "Results"), ("#sprint", "How it works"),
+       ("#cite", "Cite"), ("#follow", "Follow")]
 
 
 def site_header(b, up):
@@ -288,6 +289,16 @@ def socials(b, cls="socials"):
     return "".join(w)
 
 
+def lab_socials(up):
+    """MT24 Lab, the animated episodes, and its three accounts, beside the series' own profiles."""
+    w = [f'<div class="foot-lab"><a href="{up}lab/">MT24 Lab</a>', '<ul class="socials" aria-label="MT24 Lab online">']
+    for name, url in lab_data.ACCOUNTS:
+        w.append(f'<li><a href="{url}" title="MT24 Lab on {name}" aria-label="MT24 Lab on {name}">'
+                 f'{icon(SOCIAL_ICON[name])}<span>MT24 Lab on {name}</span></a></li>')
+    w.append("</ul></div>")
+    return "".join(w)
+
+
 def site_footer(b, up):
     home = up or "./"
     return [
@@ -296,6 +307,7 @@ def site_footer(b, up):
         f'    <a class="foot-brand" href="{home}"><img src="{up}img/brand/mt24-badge.svg" width="32" height="32" alt="">'
         "<span><b>Knowledge Sprint Series</b><small>MT24 Learning · Mohammed Tahri</small></span></a>",
         "    " + socials(b),
+        "    " + lab_socials(up),
         "  </div>",
         '  <div class="foot-row">',
         "    <p>© 2026 Mohammed Tahri (MT24) · Images and text under "
@@ -1066,6 +1078,7 @@ def sitemap(b, texts):
     if texts:
         urls.append(f"{b.SITE_URL}search/")
     urls += [b.SITE_URL + P["path"] for P in load_policies()]
+    urls.append(b.SITE_URL + "lab/")
     body ="".join(f"  <url><loc>{e(u)}</loc></url>\n" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>")
@@ -1196,6 +1209,8 @@ def build(b):
         jobs.append((f"docs/img/social/{key}.jpg", png, X["kicker"], title_html(X.get("heading", title), X.get("em")),
                      plain(X["dek"]), f"DOI {doi}" if doi else "Knowledge Sprint Series", X["accent"]))
     social_cards(b, jobs)
+    import lab
+    lab.build(b, texts)
     write_html(b, "docs/search/index.html", search_page(b))
     for P in load_policies():
         write_html(b, f"docs/{P['path']}index.html", policy_page(b, P))

@@ -143,3 +143,9 @@
   }, { rootMargin: "-38% 0px -58% 0px" });
   document.querySelectorAll("[data-spot]:not(.spot)").forEach(function (el) { io.observe(el); });
 })();
+
+// MT24 Lab: one episode plays at a time.
+document.addEventListener("play", function (ev) {
+  if (!(ev.target instanceof HTMLVideoElement)) return;
+  document.querySelectorAll("video").forEach(function (v) { if (v !== ev.target) v.pause(); });
+}, true);

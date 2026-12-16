@@ -157,6 +157,20 @@ def render(b, texts=None, extras=None):
     w("  </div>")
     w("</div>")
 
+    # ------------------------------------------------------------ MT24 Lab
+    w('<section class="lab-band" aria-labelledby="lab-band-title">')
+    w('  <div class="wrap"><div class="lab-band-card reveal">')
+    w('    <img src="lab/media/hero.jpg" width="880" height="880" loading="lazy" alt="">')
+    w("    <div>")
+    w('      <p class="label">New · MT24 Lab</p>')
+    w('      <h2 id="lab-band-title">The series in short animated episodes</h2>')
+    w('      <p class="sub">One episode per phase, with English dialogue and Arabic subtitles. MT24 makes a claim; '
+      "his co-host Anatropē checks it against the sources.</p>")
+    w('      <a class="btn primary" href="lab/">Watch the episodes</a>')
+    w("    </div>")
+    w("  </div></div>")
+    w("</section>")
+
     # ------------------------------------------------------------ phases
     w('<section id="phases" class="block">')
     w('  <div class="wrap">')

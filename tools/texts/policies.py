@@ -242,7 +242,7 @@ PAGES = [
     {
         "key": "accessibility",
         "path": "accessibility/",
-        "updated": "2026-12-03",
+        "updated": "2026-12-16",
         "title": "Accessibility Statement",
         "heading": "Accessibility statement",
         "em": "Accessibility",
@@ -278,6 +278,9 @@ PAGES = [
                     "3:1 for large text. Links inside sentences are underlined, so they do not depend on colour alone.",
                     "**Motion.** The few animations are short, and they switch off when your device asks for reduced "
                     "motion. Nothing flashes.",
+                    "**Videos.** The animated episodes on the MT24 Lab page play only when you press play, with the "
+                    "browser's own controls. Their captions, in English and Arabic, are part of the picture, and the "
+                    "full dialogue of each episode is on the page as text, with the Arabic marked as Arabic.",
                     "**No scripts needed to read.** Every page can be read with JavaScript turned off. Only the search "
                     "needs it.",
                 ],
@@ -290,6 +293,10 @@ PAGES = [
                     "**Archived PDFs on Zenodo.** In each phase's PDF, the sprint and summary pages are the published "
                     "images, so a screen reader cannot read them there. The text pages on this website carry the same "
                     "content.",
+                    "**Captions inside the videos.** The episode captions are drawn into the picture, so they cannot be "
+                    "turned off, resized or read by a screen reader there. The dialogue text under each video is the "
+                    "version to use. The episodes have no audio description yet; what is shown is also said aloud or "
+                    "written in the dialogue.",
                     "**One colour scheme.** The website has a single dark colour scheme. There is no light version yet.",
                     "**Not yet tested by assistive-technology users.** The checks so far are automated and manual "
                     "(see below). The website has not yet been tested by people who use screen readers, so their "
@@ -301,7 +308,8 @@ PAGES = [
                 "(home, phase, sprint, code, milestone, search and policy pages) were tested with "
                 "[axe-core](https://github.com/dequelabs/axe-core) 4.14 against the WCAG 2.2 Level A and AA rules, "
                 "and checked by hand for keyboard use, visible focus, text contrast and reflow at 320 pixels. The "
-                "issues found were fixed before this statement was published.",
+                "issues found were fixed before this statement was published. The MT24 Lab page was added on 16 December "
+                "2026 and checked the same way, with axe-core 4.14 at 1440 and 320 pixels.",
             ]),
             ("Scope", [
                 "This statement covers this website. GitHub, Zenodo, DOI pages, ORCID and social networks are run by "

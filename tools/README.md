@@ -45,6 +45,14 @@ Every phase from 1 to 15 has its texts, and so do the milestone overview and the
 
 The website's guide, privacy policy, terms of use, code of conduct and accessibility statement are written in [`texts/policies.py`](texts/policies.py) and built by `pages.py` into `docs/guide/`, `docs/privacy/`, `docs/terms/`, `docs/code-of-conduct/` and `docs/accessibility/`, linked from every page's footer together with the series' email address (`EMAIL` in `build.py`). To change a policy, edit its text, set its `updated` date (or `UPDATED`, for all of them) and rebuild. The accessibility statement reports a test of the site: when pages change in ways that could affect it, run the checks again and update the statement.
 
+## MT24 Lab
+
+The website's [MT24 Lab page](https://mt24learning.github.io/knowledge-sprint-series/lab/) shows the animated episodes of the series, one per phase, made in the [mt24-lab](https://github.com/MT24Learning/mt24-lab) repository. [`lab.py`](lab.py) builds it on every run of `build.py`, from [`lab_data.py`](lab_data.py) and the media in [`assets/lab/`](../assets/lab). To add an episode once it is posted:
+
+1. Copy its video to `assets/lab/episode-NN.mp4` and its cover to `assets/lab/episode-NN-cover.png`.
+2. In `lab_data.py`, add the episode to `EPISODES` (or fill in the entry already there): `video`, `premiere` (the day it was posted), `posts` (its address on TikTok, Instagram and Facebook) and `dialogue` (English and Arabic, from its script); then move `NEXT` to the following episode. An entry with no video and a future `premiere` is shown as coming.
+3. Rebuild and check, as above. The page's posters, cast portraits and social card are derived from `assets/lab/`; the videos are copied unchanged.
+
 ## Requirements
 
 Python 3.10 or later, Pillow, and Pagefind for the site search (`pip install 'pagefind[bin]==1.6.0'`). The icons are inlined from [Bootstrap Icons](https://icons.getbootstrap.com/) (MIT, [`icons.py`](icons.py); licence in `docs/licenses/bootstrap-icons.txt`). The "next phase" tile is rendered with Playwright and Chromium; its two fonts (Space Grotesk and JetBrains Mono, SIL Open Font License) are fetched from the Google Fonts repository on first use. `website.py` also writes `docs/googlebeb5077fc7b2b43a.html`, the Google Search Console ownership file for the site; it must stay in place.
