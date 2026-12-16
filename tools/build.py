@@ -26,6 +26,7 @@ ROOT = os.path.dirname(TOOLS)
 sys.dont_write_bytecode = True
 sys.path.insert(0, TOOLS)
 from series_data import CODE_RECORDS, MILESTONES, NEXT, PHASES  # noqa: E402
+import lab_data  # noqa: E402
 
 REPO_URL = "https://github.com/MT24Learning/knowledge-sprint-series"
 SITE_URL = "https://mt24learning.github.io/knowledge-sprint-series/"
@@ -399,6 +400,11 @@ def readme():
         f"[{SITE_URL.split('//')[1].rstrip('/')}]({SITE_URL})." + full_text_note(),
         "",
         f"**Progress:** {archived} of {TOTAL_PHASES} phases archived, {sprints_done} of {TOTAL_SPRINTS} sprints ({pct}%).",
+        "",
+        f"**Watch it:** [MT24 Lab]({SITE_URL}lab/) turns each phase into a short animated episode, with English "
+        f"dialogue and Arabic subtitles, posted as {lab_data.HANDLE} on "
+        + ", ".join(f"[{name}]({url})" for name, url in lab_data.ACCOUNTS[:-1])
+        + f" and [{lab_data.ACCOUNTS[-1][0]}]({lab_data.ACCOUNTS[-1][1]}).",
         "",
         "## Phases",
         "",

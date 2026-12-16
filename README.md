@@ -19,6 +19,8 @@ This repository is the browsable index of the series: every published sprint, ev
 
 **Progress:** 16 of 27 phases archived, 53 of 90 sprints (59%).
 
+**Watch it:** [MT24 Lab](https://mt24learning.github.io/knowledge-sprint-series/lab/) turns each phase into a short animated episode, with English dialogue and Arabic subtitles, posted as @mt24.learning on [TikTok](https://www.tiktok.com/@mt24.learning), [Instagram](https://www.instagram.com/mt24.learning/) and [Facebook](https://www.facebook.com/mt24.Learning).
+
 ## Phases
 
 <table>
