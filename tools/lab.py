@@ -20,19 +20,23 @@ SRC = "assets/lab"
 CAST = [
     ("mt24", "MT24", "Independent Researcher · Philosophy of Science & Metascience",
      "Researches how science tests its claims and builds AI tools for it. He learns engineering in public, "
-     "one sprint at a time, which means he is sometimes wrong on camera.",
+     "one sprint at a time, which means he is sometimes wrong on camera, and sometimes the one who catches the mistake.",
      "MT24, a cartoon of Mohammed Tahri: neat dark hair, black rectangular glasses, a short beard and a white lab coat "
      "with MT24 on it."),
     ("anatrope", "Anatropē", "The co-host who checks",
      "Its name is the Greek ἀνατροπή, “overturning”. An original character, a coral pebble with a teal antenna, "
-     "whose job is overturning claims, especially MT24’s, by checking them against the sources.",
+     "whose job is overturning claims by checking them against the sources. It slips too, and then MT24 catches it.",
      "Anatropē, a smiling coral pebble mascot with a teal antenna, waving."),
 ]
 STEPS = [
-    ("One phase", "Each episode covers one phase of the series, in that phase’s colours, in about a minute."),
-    ("A claim, then a check", "MT24 says what many people believe. Anatropē checks it against the sources."),
-    ("Myth busted", "Every episode overturns one common misconception, stamped on screen."),
-    ("Then the sprints", "The episode is the trailer. The study is in the sprints: concepts, sources and code."),
+    ("One phase", "Each episode covers one phase of the series, in that phase’s colours, in about two minutes."),
+    ("A claim, then a check", "One of them says what many people believe; the other checks it against the sources. "
+                              "MT24 and Anatropē share the mistakes, half each across the series."),
+    ("Real life", "From Episode 2 on, every idea is followed by an everyday example, animated on screen, so a "
+                  "beginner gets it at once."),
+    ("Myth busted, then the sprints", "Every episode overturns one common misconception, stamped on screen. "
+                                      "The episode is the trailer; the study is in the sprints: concepts, sources "
+                                      "and code."),
 ]
 WHO = {"mt": "MT24", "cl": "Anatropē"}
 
@@ -225,7 +229,7 @@ def page(b, texts):
           '  <div class="wrap">',
           '    <p class="label">Episodes</p>',
           '    <h2 id="episodes-title">One phase, one episode</h2>',
-          '    <p class="sub">Each episode is about a minute long and covers one phase. The captions are part of the '
+          '    <p class="sub">Each episode runs about two minutes and covers one phase. The captions are part of the '
           "video, in English and Arabic, and every card holds the full dialogue to read.</p>",
           '    <div class="ep-grid">']
     for k, ep in enumerate(L.EPISODES):
@@ -236,7 +240,7 @@ def page(b, texts):
           '<section id="how" class="block alt" aria-labelledby="how-title">',
           '  <div class="wrap">',
           '    <p class="label">How an episode works</p>',
-          '    <h2 id="how-title">A claim, a check, a minute</h2>',
+          '    <h2 id="how-title">A claim, a check, an example</h2>',
           '    <ol class="parts lab-steps">']
     for k, (title, text) in enumerate(STEPS, 1):
         w.append(f'      <li class="reveal"><span class="n">{k:02d}</span><h3>{title}</h3><p>{text}</p></li>')
