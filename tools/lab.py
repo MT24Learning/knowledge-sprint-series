@@ -27,6 +27,11 @@ CAST = [
      "Its name is the Greek ἀνατροπή, “overturning”. An original character, a coral pebble with a teal antenna, "
      "whose job is overturning claims by checking them against the sources. It slips too, and then MT24 catches it.",
      "Anatropē, a smiling coral pebble mascot with a teal antenna, waving."),
+    # guests: one card each, added when their first episode is made
+    ("peira", "Peira", "Guest · The Examiners · from Episode 5",
+     "Her name is the Greek πεῖρα, “trial, experiment”. A bubbling lab flask who tests every claim, starting with "
+     "her own: her liquid turns amber while a test runs. Her line: “Let’s try it.”",
+     "Peira, a smiling round lab flask with green liquid, a cork and a paper tag with the Greek letter pi, waving."),
 ]
 STEPS = [
     ("One phase", "Each episode covers one phase of the series, in that phase’s colours, in about two minutes."),
@@ -248,7 +253,9 @@ def page(b, texts):
           '<section id="cast" class="block" aria-labelledby="cast-title">',
           '  <div class="wrap">',
           '    <p class="label">The cast</p>',
-          '    <h2 id="cast-title">Meet MT24 and Anatropē</h2>',
+          '    <h2 id="cast-title">Meet the cast</h2>',
+          '    <p class="sub">Two hosts, MT24 and Anatropē. From Episode 5 on, a guest joins them: The Examiners, characters '
+          "named after Greek words for testing.</p>",
           '    <div class="cast">']
     for key, name, role, text, alt in CAST:
         w += [f'      <article class="cast-card {key} reveal">',
