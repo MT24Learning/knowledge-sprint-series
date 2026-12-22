@@ -104,7 +104,7 @@ def render(b, texts=None, extras=None):
     w('<a class="skip" href="#phases">Skip to the phases</a>')
 
     # ------------------------------------------------------------ header
-    for line in pages.site_header(b, ""):
+    for line in pages.elenkosmos_bar("") + pages.site_header(b, ""):
         w(line)
     w("<main>")
 

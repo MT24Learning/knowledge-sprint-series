@@ -238,7 +238,27 @@ def head(b, *, title, description, path, image, image_size, depth, jsonld, kind=
     for block in jsonld:
         w.append('<script type="application/ld+json">' + json.dumps(block, ensure_ascii=False) + "</script>")
     w += ["</head>", '<body class="page">', '<a class="skip" href="#main">Skip to the text</a>']
+    w += elenkosmos_bar(path)
     w += site_header(b, up)
+    return w
+
+
+ELENKOSMOS = "https://mt24elenkosmos.github.io/"
+BRANCHES = [("Learning", "https://mt24learning.github.io/knowledge-sprint-series/"),
+            ("Lab", "https://mt24learning.github.io/knowledge-sprint-series/lab/"),
+            ("Apps", ELENKOSMOS + "#apps"), ("Signature", ELENKOSMOS + "signature/"), ("Ethos", ELENKOSMOS + "ethos/")]
+
+
+def elenkosmos_bar(path):
+    """The line above the header, the same on every MT24 site: MT24 Elenkosmos and its branches."""
+    here = "Lab" if path == "lab/" else "Learning"
+    current = "page" if path in ("", "lab/") else "true"
+    w = ['<nav class="elenkosmos" aria-label="MT24 Elenkosmos">', '  <div class="wrap">',
+         f'    <a class="house" href="{ELENKOSMOS}">MT24 Elenkosmos</a>', "    <ul>"]
+    for label, url in BRANCHES:
+        mark = f' aria-current="{current}"' if label == here else ""
+        w.append(f'      <li><a href="{url}"{mark}>{label}</a></li>')
+    w += ["    </ul>", "  </div>", "</nav>"]
     return w
 
 

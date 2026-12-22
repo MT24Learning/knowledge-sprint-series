@@ -242,7 +242,7 @@ PAGES = [
     {
         "key": "accessibility",
         "path": "accessibility/",
-        "updated": "2026-12-16",
+        "updated": "2026-12-22",
         "title": "Accessibility Statement",
         "heading": "Accessibility statement",
         "em": "Accessibility",
@@ -309,7 +309,8 @@ PAGES = [
                 "[axe-core](https://github.com/dequelabs/axe-core) 4.14 against the WCAG 2.2 Level A and AA rules, "
                 "and checked by hand for keyboard use, visible focus, text contrast and reflow at 320 pixels. The "
                 "issues found were fixed before this statement was published. The MT24 Lab page was added on 16 December "
-                "2026 and checked the same way, with axe-core 4.14 at 1440 and 320 pixels.",
+                "2026 and checked the same way, with axe-core 4.14 at 1440 and 320 pixels. The line above the header, which "
+                "links the MT24 sites, was added on 22 December 2026 and checked with axe-core 4.14 at the same widths.",
             ]),
             ("Scope", [
                 "This statement covers this website. GitHub, Zenodo, DOI pages, ORCID and social networks are run by "

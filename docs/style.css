@@ -47,6 +47,16 @@ p { margin: 0; }
   color: var(--cyan); margin-bottom: 14px;
 }
 
+/* ---------------------------------------------------------------- MT24 Elenkosmos: the same line on every MT24 site.
+   It scrolls away with the page, so the sticky header and its offsets stay as they are. */
+.elenkosmos { border-bottom: 1px solid var(--line); background: var(--navy); font-size: 14px; }
+.elenkosmos .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding-top: 4px; padding-bottom: 4px; }
+.elenkosmos ul { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; padding: 0; list-style: none; }
+.elenkosmos a { display: block; padding: 5px 0; color: #C4D0E4; text-decoration: none; }
+.elenkosmos .house { color: var(--text); font-weight: 700; }
+.elenkosmos a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 5px; }
+.elenkosmos a[aria-current] { color: var(--cyan); text-decoration: underline; text-underline-offset: 5px; }
+
 /* ---------------------------------------------------------------- header */
 header.site {
   position: sticky; top: 0; z-index: 50;
