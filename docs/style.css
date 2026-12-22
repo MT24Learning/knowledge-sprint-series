@@ -774,6 +774,12 @@ header nav a[href$="lab/"]::before {
 .script li.krisis b { color: #ecc46a; }
 .script li.skepsis { border-color: rgba(185, 165, 238, .34); }
 .script li.skepsis b { color: #b9a5ee; }
+.script li.diakrisis { border-color: rgba(143, 196, 255, .34); }
+.script li.diakrisis b { color: #9fcbff; }
+.script li.dokimasia { border-color: rgba(255, 138, 132, .34); }
+.script li.dokimasia b { color: #ff9c94; }
+.script li.episkepsis { border-color: rgba(255, 196, 104, .34); }
+.script li.episkepsis b { color: #ffc76b; }
 .script li p { font-size: 15px; line-height: 1.5; margin-top: 2px; }
 .script li p[lang="ar"], .ep-facts [lang="ar"] { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
 .script li p[lang="ar"] { color: var(--muted); font-size: 16px; }
@@ -825,6 +831,15 @@ header nav a[href$="lab/"]::before {
 .cast-card.skepsis { background: radial-gradient(420px 260px at 0% 100%, rgba(150, 124, 214, .24), transparent 70%), var(--navy); }
 .cast-card.skepsis > img { background: radial-gradient(closest-side, rgba(168, 146, 226, .36), transparent); }
 .cast-card.skepsis hgroup p { color: #b9a5ee; }
+.cast-card.diakrisis { background: radial-gradient(420px 260px at 0% 100%, rgba(120, 170, 255, .24), transparent 70%), var(--navy); }
+.cast-card.diakrisis > img { background: radial-gradient(closest-side, rgba(170, 200, 255, .34), transparent); }
+.cast-card.diakrisis hgroup p { color: #9fcbff; }
+.cast-card.dokimasia { background: radial-gradient(420px 260px at 0% 100%, rgba(226, 84, 78, .22), transparent 70%), var(--navy); }
+.cast-card.dokimasia > img { background: radial-gradient(closest-side, rgba(240, 150, 130, .30), transparent); }
+.cast-card.dokimasia hgroup p { color: #ff9c94; }
+.cast-card.episkepsis { background: radial-gradient(420px 260px at 0% 100%, rgba(240, 170, 70, .22), transparent 70%), var(--navy); }
+.cast-card.episkepsis > img { background: radial-gradient(closest-side, rgba(255, 196, 104, .42), transparent); }
+.cast-card.episkepsis hgroup p { color: #ffc76b; }
 .cast-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 960px) { .cast-card:last-child:nth-child(odd) { grid-column: auto; } }
 .cast-card > p { color: var(--muted); font-size: 16px; }

@@ -41,6 +41,18 @@ CAST = [
      "back to its source; her right eye grows when she looks closely. Her line: “Where did this data come from?”",
      "Skepsis, a smiling magnifying glass with a violet ring, a brown hat and a trench coat, one eyebrow raised and one "
      "eye magnified."),
+    ("diakrisis", "Diakrisis", "Guest · The Examiners · from Episode 8",
+     "Her name is the Greek διάκρισις, “telling apart”. A glass prism in a rainbow scarf who splits a word the way she splits "
+     "light, and finds the pieces that hide inside. Her line: “These two are not the same.”",
+     "Diakrisis, a smiling glass prism with a small brass cap and a scarf in the colours of the rainbow, waving."),
+    ("dokimasia", "Dokimasia", "Guest · The Examiners · from Episode 9",
+     "Her name is the Greek δοκιμασία, the scrutiny that came before public office in ancient Athens. A wax seal who keeps "
+     "the exam closed until it is time. Her line: “Not before the test.”",
+     "Dokimasia, a smiling red wax seal on blue ribbons, wearing the brass handle of her stamp as a hat, waving."),
+    ("episkepsis", "Episkepsis", "Guest · The Examiners · from Episode 10",
+     "Her name is the Greek ἐπίσκεψις, “a visit of inspection”. A lantern who walks into black boxes and lights them from the "
+     "inside. Her line: “Let’s look closer.”",
+     "Episkepsis, a smiling brass lantern with a warm flame behind her face, waving."),
 ]
 STEPS = [
     ("One phase", "Each episode covers one phase of the series, in that phase’s colours, in about two minutes."),
@@ -52,7 +64,8 @@ STEPS = [
                                       "The episode is the trailer; the study is in the sprints: concepts, sources "
                                       "and code."),
 ]
-WHO = {"mt": "MT24", "cl": "Anatropē", "peira": "Peira", "krisis": "Krisis", "skepsis": "Skepsis"}
+WHO = {"mt": "MT24", "cl": "Anatropē", "peira": "Peira", "krisis": "Krisis", "skepsis": "Skepsis",
+       "diakrisis": "Diakrisis", "dokimasia": "Dokimasia", "episkepsis": "Episkepsis"}
 
 
 # ---------------------------------------------------------------- media
