@@ -32,6 +32,10 @@ CAST = [
      "Her name is the Greek πεῖρα, “trial, experiment”. A bubbling lab flask who tests every claim, starting with "
      "her own: her liquid turns amber while a test runs. Her line: “Let’s try it.”",
      "Peira, a smiling round lab flask with green liquid, a cork and a paper tag with the Greek letter pi, waving."),
+    ("krisis", "Krisis", "Guest · The Examiners · from Episode 6",
+     "Her name is the Greek κρίσις, “judgement”. A brass balance in a judge’s robe who decides only after the evidence "
+     "speaks: her beam tilts with every piece of it. Her line: “Show me the evidence.”",
+     "Krisis, a smiling brass balance in a dark red judge’s robe with a white collar, her beam tilted to one side."),
 ]
 STEPS = [
     ("One phase", "Each episode covers one phase of the series, in that phase’s colours, in about two minutes."),

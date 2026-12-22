@@ -772,6 +772,9 @@ header nav a[href$="lab/"]::before {
 .cast-card.anatrope hgroup p { color: var(--coral); }
 .cast-card.peira { background: radial-gradient(420px 260px at 0% 100%, rgba(66, 189, 148, .20), transparent 70%), var(--navy); }
 .cast-card.peira hgroup p { color: #6fdcb8; }
+.cast-card.krisis { background: radial-gradient(420px 260px at 0% 100%, rgba(232, 184, 84, .18), transparent 70%), var(--navy); }
+.cast-card.krisis > img { background: radial-gradient(closest-side, rgba(236, 192, 100, .40), transparent); }
+.cast-card.krisis hgroup p { color: #ecc46a; }
 .cast-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 960px) { .cast-card:last-child:nth-child(odd) { grid-column: auto; } }
 .cast-card > p { color: var(--muted); font-size: 16px; }
