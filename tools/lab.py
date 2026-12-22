@@ -47,7 +47,7 @@ STEPS = [
                                       "The episode is the trailer; the study is in the sprints: concepts, sources "
                                       "and code."),
 ]
-WHO = {"mt": "MT24", "cl": "Anatropē"}
+WHO = {"mt": "MT24", "cl": "Anatropē", "peira": "Peira", "krisis": "Krisis"}
 
 
 # ---------------------------------------------------------------- media

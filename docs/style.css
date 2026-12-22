@@ -768,6 +768,10 @@ header nav a[href$="lab/"]::before {
 .script li.cl { border-color: rgba(255, 143, 112, .32); }
 .script li b { font: 700 11px/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); }
 .script li.cl b { color: var(--coral); }
+.script li.peira { border-color: rgba(111, 220, 184, .32); }
+.script li.peira b { color: #6fdcb8; }
+.script li.krisis { border-color: rgba(236, 196, 106, .32); }
+.script li.krisis b { color: #ecc46a; }
 .script li p { font-size: 15px; line-height: 1.5; margin-top: 2px; }
 .script li p[lang="ar"], .ep-facts [lang="ar"] { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
 .script li p[lang="ar"] { color: var(--muted); font-size: 16px; }

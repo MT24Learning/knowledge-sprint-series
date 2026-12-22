@@ -18,6 +18,10 @@ python3 -m venv .venv
 
 On Windows, write `.venv\Scripts\python` in place of `.venv/bin/python`.
 
+## MT24 Lab, Episode 5
+
+[`mt24_lab_episode05_statistics.py`](mt24_lab_episode05_statistics.py) gives the simulated numbers shown in [Episode 5 of MT24 Lab](https://mt24learning.github.io/knowledge-sprint-series/lab/#episode-5): 1,000 people who only guess at eight cups of tea, then the curves of Sprints 13 to 15 with the same seeds. It uses the same two packages, prints the numbers and writes them to a JSON file beside it. It is not part of the archived code.
+
 ## Versions
 
 First run: numpy 2.4.4 and scipy 1.17.1 (Sprint 13 and 14); the Python version was not recorded. `requirements.txt` pins these versions.
