@@ -782,6 +782,10 @@ header nav a[href$="lab/"]::before {
 .script li.episkepsis b { color: #ffc76b; }
 .script li.basanos { border-color: rgba(255, 204, 87, .40); }
 .script li.basanos b { color: #ffd77a; }
+.script li.exetasis { border-color: rgba(112, 206, 216, .36); }
+.script li.exetasis b { color: #7fd6de; }
+.script li.elenchus { border-color: rgba(142, 156, 255, .46); }
+.script li.elenchus b { color: #aeb9ff; }
 .script li:is(.judge, .drift, .geology, .meso, .sea, .science) { border-style: dashed; border-color: rgba(214, 206, 190, .34); }
 .script li:is(.judge, .drift, .geology, .meso, .sea, .science) b { color: #dcd3bf; }
 .script li p { font-size: 15px; line-height: 1.5; margin-top: 2px; }
@@ -847,6 +851,62 @@ header nav a[href$="lab/"]::before {
 .cast-card.basanos { background: radial-gradient(420px 260px at 0% 100%, rgba(160, 34, 44, .30), transparent 70%), linear-gradient(105deg, #0a0c15, #161a29 60%, var(--navy)); border-color: rgba(255, 204, 87, .38); }
 .cast-card.basanos > img { background: radial-gradient(closest-side, rgba(255, 206, 110, .40), transparent); }
 .cast-card.basanos hgroup p { color: #ffd77a; }
+.cast-card.exetasis { background: radial-gradient(420px 260px at 0% 100%, rgba(38, 138, 150, .34), transparent 70%), var(--navy); }
+.cast-card.exetasis > img { background: radial-gradient(closest-side, rgba(120, 206, 214, .34), transparent); }
+.cast-card.exetasis hgroup p { color: #7fd6de; }
+
+/* Elenchus: a card of his own. The arch of Episode 17, the eight Examiners around him, and a star that turns. */
+.cast-card.elenchus {
+  --band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 24'%3E%3Cpath fill='%2310164c' d='M0 0h96v24H0z'/%3E%3Cpath fill='%23f2c14e' d='M24.0 12.0 20.5 15.5 20.5 20.5 15.5 20.5 12.0 24.0 8.5 20.5 3.5 20.5 3.5 15.5 0.0 12.0 3.5 8.5 3.5 3.5 8.5 3.5 12.0 0.0 15.5 3.5 20.5 3.5 20.5 8.5z'/%3E%3Cpath fill='%23cc573a' d='M48.0 12.0 44.5 15.5 44.5 20.5 39.5 20.5 36.0 24.0 32.5 20.5 27.5 20.5 27.5 15.5 24.0 12.0 27.5 8.5 27.5 3.5 32.5 3.5 36.0 0.0 39.5 3.5 44.5 3.5 44.5 8.5z'/%3E%3Cpath fill='%23fbf4de' d='M72.0 12.0 68.5 15.5 68.5 20.5 63.5 20.5 60.0 24.0 56.5 20.5 51.5 20.5 51.5 15.5 48.0 12.0 51.5 8.5 51.5 3.5 56.5 3.5 60.0 0.0 63.5 3.5 68.5 3.5 68.5 8.5z'/%3E%3Cpath fill='%231d8a63' d='M96.0 12.0 92.5 15.5 92.5 20.5 87.5 20.5 84.0 24.0 80.5 20.5 75.5 20.5 75.5 15.5 72.0 12.0 75.5 8.5 75.5 3.5 80.5 3.5 84.0 0.0 87.5 3.5 92.5 3.5 92.5 8.5z'/%3E%3C/svg%3E");
+  grid-column: 1 / -1; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); grid-template-rows: auto; gap: 0 44px; align-items: center;
+  padding: 50px 44px 23px 34px; border-color: rgba(245, 191, 77, .62);
+  background:
+    var(--band) 0 0 / 96px 24px repeat-x, var(--band) 0 100% / 96px 24px repeat-x,
+    radial-gradient(620px 460px at 24% 46%, rgba(255, 206, 110, .22), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23aab6ff' stroke-opacity='.11'%3E%3Cpath d='M59.0 30.0 50.5 38.5 50.5 50.5 38.5 50.5 30.0 59.0 21.5 50.5 9.5 50.5 9.5 38.5 1.0 30.0 9.5 21.5 9.5 9.5 21.5 9.5 30.0 1.0 38.5 9.5 50.5 9.5 50.5 21.5z'/%3E%3Cpath d='M42.0 30.0 38.5 33.5 38.5 38.5 33.5 38.5 30.0 42.0 26.5 38.5 21.5 38.5 21.5 33.5 18.0 30.0 21.5 26.5 21.5 21.5 26.5 21.5 30.0 18.0 33.5 21.5 38.5 21.5 38.5 26.5z'/%3E%3C/g%3E%3C/svg%3E") 50% 50% / 64px 64px,
+    linear-gradient(112deg, #0b1147, #1b2690 46%, #101652);
+  box-shadow: 0 26px 70px -34px rgba(60, 84, 255, .85);
+}
+.elenchus .arch { position: relative; align-self: end; width: 100%; max-width: 560px; margin: 0 auto; }
+.elenchus .words { padding-bottom: 26px; }
+.elenchus .arch > * { position: absolute; }
+.elenchus .arch > .wall { position: static; width: 100%; }
+.elenchus .figure { left: 20.4%; top: 1.8%; width: 59.2%; filter: drop-shadow(0 10px 22px rgba(4, 8, 40, .5)); }
+.elenchus .star { left: 42.1%; top: 61.5%; width: 15.8%; filter: drop-shadow(0 0 14px rgba(255, 208, 110, .75)); }
+.elenchus .eight { inset: 0; margin: 0; padding: 0; list-style: none; }
+.elenchus .eight li { position: absolute; width: 12.4%; translate: -50% -50%; }
+.elenchus .eight a { display: block; border-radius: 50%; box-shadow: 0 0 20px rgba(255, 208, 110, .5); transition: scale .22s ease, box-shadow .22s ease; }
+.elenchus .eight a:is(:hover, :focus-visible) { scale: 1.2; box-shadow: 0 0 30px rgba(255, 220, 140, .95); }
+.elenchus .eight a:focus-visible { border-radius: 50%; outline-color: #fff; }
+.elenchus h3 { font-size: clamp(38px, 5vw, 58px); letter-spacing: -.03em; }
+.elenchus h3 span { font: 400 .5em/1 var(--serif); font-style: normal; letter-spacing: 0; color: #f7cf7a; white-space: nowrap; }
+.cast-card.elenchus hgroup p { color: #f7cf7a; }
+.elenchus .words > p { margin-top: 18px; color: #d3dafa; font-size: 17px; text-wrap: pretty; }
+.elenchus .words > .line { font: italic 600 clamp(25px, 3vw, 34px)/1.2 var(--serif); color: #fff; text-wrap: balance; }
+.elenchus .words > .try { margin-top: 22px; font: 500 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #b7c2f6; }
+.elenchus details { margin-top: 10px; }
+.elenchus details details, .elenchus p.ask { margin: 10px 0 0 18px; }
+.elenchus summary, .elenchus p.ask {
+  width: fit-content; max-width: 100%; padding: 9px 18px; border-radius: 4px 20px 20px 20px;
+  font: italic 600 19px/1.35 var(--serif); color: #10164c; background: #eef1ff;
+}
+.elenchus summary { display: flex; align-items: center; gap: 12px; cursor: pointer; list-style: none; transition: background .18s; }
+.elenchus summary::-webkit-details-marker { display: none; }
+.elenchus summary::after { content: "Yes" / ""; flex: none; padding: 2px 11px; border-radius: 999px; font: 700 12px/1.7 var(--mono); color: #fff; background: #2f3fc4; }
+.elenchus details details > summary::after { content: "Hmm…" / ""; }
+.elenchus details[open] > summary::after { background: #5a63a8; }
+.elenchus summary:hover { background: #fff; }
+.elenchus p.ask { background: #f7cf7a; }
+@media (prefers-reduced-motion: no-preference) {
+  .elenchus .figure { animation: elen-float 7s ease-in-out infinite alternate; }
+  .elenchus .star { animation: elen-turn 46s linear infinite; }
+  .js .elenchus .eight li { opacity: 0; scale: .2; }
+  .js .elenchus.on .eight li { opacity: 1; scale: 1; transition: opacity .3s ease, scale .5s cubic-bezier(.3, 1.6, .5, 1); transition-delay: calc(.55s + var(--i) * .12s); }
+  @keyframes elen-float { from { translate: 0 -3px; } to { translate: 0 5px; } }
+  @keyframes elen-turn { to { rotate: 360deg; } }
+}
+@media (max-width: 960px) { .cast-card.elenchus { grid-template-columns: 1fr; gap: 26px; padding: 42px 26px 22px; } }
+@media (max-width: 480px) { .cast-card.elenchus { padding: 38px 16px 22px; } .elenchus .eight li { width: 13.4%; } }
 @media (min-width: 961px) { /* alone on its row: the vein of gold runs down the card */
   .cast-card.basanos:last-child:nth-child(odd) {
     background:

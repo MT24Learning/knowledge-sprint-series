@@ -4,6 +4,7 @@ Called by pages.build(). The data are in lab_data.py; the media sources (videos,
 Videos are copied unchanged; posters, cast portraits and the social card are derived here and skipped when
 their source has not changed. Never edit docs/lab/ by hand.
 """
+import math
 import os
 import shutil
 from datetime import date
@@ -59,7 +60,22 @@ CAST = [
      "first. His line: “Does it hold?”",
      "Basanos, a tall block of black stone with a glowing vein of gold, a pale carved face with a calm smile, stone fists "
      "and a dark red cloak."),
+    ("exetasis", "Exetasis", "Guest · The Examiners · from Episode 16",
+     "Her name is the Greek ἐξέτασις, “a careful investigation”. An investigator’s notebook who writes everything down and asks "
+     "the same question about every link between two facts. A page turns before each new case. Her line: “Correlation or cause?”",
+     "Exetasis, a smiling notebook with teal covers like a cape, a wire spiral like curls, a red thread as a scarf and a "
+     "fountain pen, one eyebrow raised; on her page, a tick next to the word “cause?”."),
+    ("elenchus", "Elenchus", "Guest · The Examiners · from Episode 17",
+     "His name is the Greek ἔλεγχος, “refutation”: the questioning of Socrates in Plato’s dialogues. He tells you nothing. He "
+     "only asks, until you catch yourself. The eight points of his star are the eight Examiners who came before him.",
+     "Elenchus, a question mark of blue glazed tiles set with stars, with a calm bearded face and one raised eyebrow, in a white "
+     "robe with a border of small stars, his arms open, floating on a star with eight coloured points."),
 ]
+# Elenchus has a card of his own, drawn after his entrance in Episode 17: the eight Examiners stand around him in the arch, from the
+# lower left over the top to the lower right, each a link to its card. The three questions open one inside the other.
+EIGHT = ["peira", "krisis", "skepsis", "diakrisis", "dokimasia", "episkepsis", "basanos", "exetasis"]
+ASKS = ["Are you sure?", "What would show you that you are wrong?", "Have you looked for it?"]
+ELENCHUS_LINE = "That contradicts what you said."
 STEPS = [
     ("One phase", "Each episode covers one phase of the series, in that phase’s colours, in about two minutes."),
     ("A claim, then a check", "One of them says what many people believe; the other checks it against the sources. "
@@ -72,6 +88,7 @@ STEPS = [
 ]
 WHO = {"mt": "MT24", "cl": "Anatropē", "peira": "Peira", "krisis": "Krisis", "skepsis": "Skepsis",
        "diakrisis": "Diakrisis", "dokimasia": "Dokimasia", "episkepsis": "Episkepsis", "basanos": "Basanos",
+       "exetasis": "Exetasis", "elenchus": "Elenchus",
        # the parts of the trial in Episode 6
        "judge": "Consensus, 1926", "drift": "Continental Drift", "geology": "70 years of geology", "meso": "Mesosaurus",
        "sea": "The sea floor", "science": "The scientific community"}
@@ -108,7 +125,12 @@ def media(b):
     jpeg(b, "hero.png", f"{MEDIA}/hero.jpg", (880, 880))
     jpeg(b, "social.png", f"{MEDIA}/social.jpg", (1200, 676))
     for key, *_ in CAST:
-        webp(b, f"cast-{key}.png", f"{MEDIA}/cast-{key}.webp", 480)
+        if key != "elenchus":
+            webp(b, f"cast-{key}.png", f"{MEDIA}/cast-{key}.webp", 480)
+    for name, width in (("elenchus-arch", 960), ("elenchus-figure", 640), ("elenchus-star", 200)):
+        webp(b, f"{name}.png", f"{MEDIA}/{name}.webp", width)
+    for key in EIGHT:
+        webp(b, f"seal-{key}.png", f"{MEDIA}/seal-{key}.webp", 160)
     for ep in L.EPISODES:
         jpeg(b, ep["cover"], f"{MEDIA}/{poster(ep)}", (720, 1280))
         if ep["video"]:
@@ -116,6 +138,34 @@ def media(b):
 
 
 # ---------------------------------------------------------------- page
+
+def elenchus_card(key, name, role, text, alt):
+    """The card of Elenchus: the arch of stars on one side, his words on the other."""
+    names = {k: n for k, n, *_ in CAST}
+    w = [f'      <article class="cast-card {key} reveal" id="cast-{key}">',
+         '        <div class="arch">',
+         '          <img class="wall" src="media/elenchus-arch.webp" width="960" height="864" loading="lazy" alt="">',
+         f'          <img class="figure" src="media/elenchus-figure.webp" width="640" height="768" loading="lazy" alt="{e(alt)}">',
+         '          <img class="star" src="media/elenchus-star.webp" width="200" height="200" loading="lazy" alt="">',
+         '          <ul class="eight" aria-label="The eight Examiners before him">']
+    for i, k in enumerate(EIGHT):
+        a = math.radians((-121, -94, -68, -42, 42, 68, 94, 121)[i])
+        x, y = (480 + 338 * math.sin(a)) / 9.6, (452 - 350 * math.cos(a)) / 8.64
+        w.append(f'            <li class="{k}" style="--i:{i};left:{x:.1f}%;top:{y:.1f}%"><a href="#cast-{k}">'
+                 f'<img src="media/seal-{k}.webp" width="160" height="160" loading="lazy" alt="{e(names[k])}"></a></li>')
+    w += ["          </ul>", "        </div>",
+          '        <div class="words">',
+          f'          <hgroup><h3>{e(name)} <span lang="grc">ἔλεγχος</span></h3><p>{e(role)}</p></hgroup>',
+          f'          <p class="line">“{e(ELENCHUS_LINE)}”</p>',
+          f"          <p>{e(text)}</p>",
+          '          <p class="try">Try him on something you believe:</p>',
+          f'          <details class="ask"><summary>{e(ASKS[0])}</summary>',
+          f'            <details class="ask"><summary>{e(ASKS[1])}</summary>',
+          f'              <p class="ask">{e(ASKS[2])}</p>',
+          "            </details>", "          </details>",
+          "        </div>", "      </article>"]
+    return w
+
 
 def poster(ep):
     return f"episode-{ep['n']:02d}.jpg"
@@ -289,7 +339,10 @@ def page(b, texts):
           "named after Greek words for testing.</p>",
           '    <div class="cast">']
     for key, name, role, text, alt in CAST:
-        w += [f'      <article class="cast-card {key} reveal">',
+        if key == "elenchus":
+            w += elenchus_card(key, name, role, text, alt)
+            continue
+        w += [f'      <article class="cast-card {key} reveal" id="cast-{key}">',
               f'        <img src="media/cast-{key}.webp" width="480" height="576" loading="lazy" alt="{e(alt)}">',
               f"        <hgroup><h3>{e(name)}</h3><p>{e(role)}</p></hgroup>",
               f"        <p>{e(text)}</p>",
