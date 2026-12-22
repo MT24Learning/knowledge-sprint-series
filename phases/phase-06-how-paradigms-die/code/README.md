@@ -18,6 +18,10 @@ python3 -m venv .venv
 
 On Windows, write `.venv\Scripts\python` in place of `.venv/bin/python`.
 
+## MT24 Lab, Episode 6
+
+[`mt24_lab_episode06_paradigms.py`](mt24_lab_episode06_paradigms.py) gives the computed numbers shown in [Episode 6 of MT24 Lab](https://mt24learning.github.io/knowledge-sprint-series/lab/#episode-6): how far the pendulum formula holds, and the years a rival idea needs to win half of 1,000 scientists, with the seed of Sprint 16. It uses the same two packages, prints the numbers and writes them to a JSON file beside it. It is not part of the archived code.
+
 ## Versions
 
 First run: numpy 2.4.4 and scipy 1.17.1; the Python version was not recorded. `requirements.txt` pins these versions.
