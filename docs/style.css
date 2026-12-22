@@ -780,6 +780,8 @@ header nav a[href$="lab/"]::before {
 .script li.dokimasia b { color: #ff9c94; }
 .script li.episkepsis { border-color: rgba(255, 196, 104, .34); }
 .script li.episkepsis b { color: #ffc76b; }
+.script li.basanos { border-color: rgba(255, 204, 87, .40); }
+.script li.basanos b { color: #ffd77a; }
 .script li p { font-size: 15px; line-height: 1.5; margin-top: 2px; }
 .script li p[lang="ar"], .ep-facts [lang="ar"] { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
 .script li p[lang="ar"] { color: var(--muted); font-size: 16px; }
@@ -840,6 +842,18 @@ header nav a[href$="lab/"]::before {
 .cast-card.episkepsis { background: radial-gradient(420px 260px at 0% 100%, rgba(240, 170, 70, .22), transparent 70%), var(--navy); }
 .cast-card.episkepsis > img { background: radial-gradient(closest-side, rgba(255, 196, 104, .42), transparent); }
 .cast-card.episkepsis hgroup p { color: #ffc76b; }
+.cast-card.basanos { background: radial-gradient(420px 260px at 0% 100%, rgba(160, 34, 44, .30), transparent 70%), linear-gradient(105deg, #0a0c15, #161a29 60%, var(--navy)); border-color: rgba(255, 204, 87, .38); }
+.cast-card.basanos > img { background: radial-gradient(closest-side, rgba(255, 206, 110, .40), transparent); }
+.cast-card.basanos hgroup p { color: #ffd77a; }
+@media (min-width: 961px) { /* alone on its row: the vein of gold runs down the card */
+  .cast-card.basanos:last-child:nth-child(odd) {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg stroke='%23ffcc57'%3E%3Cpath d='M118-10 140 42 104 92 150 150 132 196 158 236 96 272 40 312' stroke-width='26' opacity='.10'/%3E%3Cpath d='M118-10 140 42 104 92 150 150 132 196 158 236 96 272 40 312' stroke-width='14' opacity='.18'/%3E%3Cpath d='M118-10 140 42 104 92 150 150 132 196 158 236 96 272 40 312' stroke-width='6'/%3E%3C/g%3E%3Cpath d='M117-11 139 41 103 91 149 149 131 195 157 235 95 271 39 311' stroke='%23fff3c4' stroke-width='1.8'/%3E%3C/svg%3E") right 34px top 0 / auto 100% no-repeat,
+      radial-gradient(520px 320px at 100% 50%, rgba(255, 190, 80, .12), transparent 70%),
+      radial-gradient(420px 260px at 0% 100%, rgba(160, 34, 44, .30), transparent 70%), linear-gradient(105deg, #0a0c15, #161a29 60%, var(--navy));
+  }
+  .cast-card.basanos:last-child:nth-child(odd) > p { max-width: 60ch; }
+}
 .cast-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 960px) { .cast-card:last-child:nth-child(odd) { grid-column: auto; } }
 .cast-card > p { color: var(--muted); font-size: 16px; }

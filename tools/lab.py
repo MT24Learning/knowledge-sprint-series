@@ -53,6 +53,12 @@ CAST = [
      "Her name is the Greek ἐπίσκεψις, “a visit of inspection”. A lantern who walks into black boxes and lights them from the "
      "inside. Her line: “Let’s look closer.”",
      "Episkepsis, a smiling brass lantern with a warm flame behind her face, waving."),
+    ("basanos", "Basanos", "Guest · The Examiners · from Episode 14",
+     "His name is the Greek βάσανος, “touchstone”: the dark stone on which gold was rubbed, because the streak it leaves shows "
+     "what it is made of. Anatropē’s cousin, a block of black stone with a vein of gold. He says little, and you hear his steps "
+     "first. His line: “Does it hold?”",
+     "Basanos, a tall block of black stone with a glowing vein of gold, a pale carved face with a calm smile, stone fists "
+     "and a dark red cloak."),
 ]
 STEPS = [
     ("One phase", "Each episode covers one phase of the series, in that phase’s colours, in about two minutes."),
@@ -65,7 +71,7 @@ STEPS = [
                                       "and code."),
 ]
 WHO = {"mt": "MT24", "cl": "Anatropē", "peira": "Peira", "krisis": "Krisis", "skepsis": "Skepsis",
-       "diakrisis": "Diakrisis", "dokimasia": "Dokimasia", "episkepsis": "Episkepsis"}
+       "diakrisis": "Diakrisis", "dokimasia": "Dokimasia", "episkepsis": "Episkepsis", "basanos": "Basanos"}
 
 
 # ---------------------------------------------------------------- media
