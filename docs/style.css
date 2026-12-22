@@ -772,6 +772,8 @@ header nav a[href$="lab/"]::before {
 .script li.peira b { color: #6fdcb8; }
 .script li.krisis { border-color: rgba(236, 196, 106, .32); }
 .script li.krisis b { color: #ecc46a; }
+.script li.skepsis { border-color: rgba(185, 165, 238, .34); }
+.script li.skepsis b { color: #b9a5ee; }
 .script li p { font-size: 15px; line-height: 1.5; margin-top: 2px; }
 .script li p[lang="ar"], .ep-facts [lang="ar"] { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
 .script li p[lang="ar"] { color: var(--muted); font-size: 16px; }
@@ -820,6 +822,9 @@ header nav a[href$="lab/"]::before {
 .cast-card.krisis { background: radial-gradient(420px 260px at 0% 100%, rgba(232, 184, 84, .18), transparent 70%), var(--navy); }
 .cast-card.krisis > img { background: radial-gradient(closest-side, rgba(236, 192, 100, .40), transparent); }
 .cast-card.krisis hgroup p { color: #ecc46a; }
+.cast-card.skepsis { background: radial-gradient(420px 260px at 0% 100%, rgba(150, 124, 214, .24), transparent 70%), var(--navy); }
+.cast-card.skepsis > img { background: radial-gradient(closest-side, rgba(168, 146, 226, .36), transparent); }
+.cast-card.skepsis hgroup p { color: #b9a5ee; }
 .cast-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 960px) { .cast-card:last-child:nth-child(odd) { grid-column: auto; } }
 .cast-card > p { color: var(--muted); font-size: 16px; }

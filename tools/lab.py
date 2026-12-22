@@ -36,6 +36,11 @@ CAST = [
      "Her name is the Greek κρίσις, “judgement”. A brass balance in a judge’s robe who decides only after the evidence "
      "speaks: her beam tilts with every piece of it. Her line: “Show me the evidence.”",
      "Krisis, a smiling brass balance in a dark red judge’s robe with a white collar, her beam tilted to one side."),
+    ("skepsis", "Skepsis", "Guest · The Examiners · from Episode 7",
+     "Her name is the Greek σκέψις, “a look, an examination”. A magnifying glass in a trench coat who follows every number "
+     "back to its source; her right eye grows when she looks closely. Her line: “Where did this data come from?”",
+     "Skepsis, a smiling magnifying glass with a violet ring, a brown hat and a trench coat, one eyebrow raised and one "
+     "eye magnified."),
 ]
 STEPS = [
     ("One phase", "Each episode covers one phase of the series, in that phase’s colours, in about two minutes."),
@@ -47,7 +52,7 @@ STEPS = [
                                       "The episode is the trailer; the study is in the sprints: concepts, sources "
                                       "and code."),
 ]
-WHO = {"mt": "MT24", "cl": "Anatropē", "peira": "Peira", "krisis": "Krisis"}
+WHO = {"mt": "MT24", "cl": "Anatropē", "peira": "Peira", "krisis": "Krisis", "skepsis": "Skepsis"}
 
 
 # ---------------------------------------------------------------- media
