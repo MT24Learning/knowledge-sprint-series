@@ -93,7 +93,7 @@ def render(b, texts=None, extras=None):
     w('<link rel="icon" href="img/brand/favicon.svg" type="image/svg+xml">')
     w('<link rel="apple-touch-icon" href="img/brand/apple-touch-icon.png">')
     w('<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>')
-    w('<link rel="stylesheet" href="style.css">')
+    w(f'<link rel="stylesheet" href="{pages.design(b, "style.css")}">')
     for name, url in b.SOCIAL:
         if name == "Mastodon":
             w(f'<link rel="me" href="{url}">')
@@ -104,7 +104,7 @@ def render(b, texts=None, extras=None):
     w('<a class="skip" href="#phases">Skip to the phases</a>')
 
     # ------------------------------------------------------------ header
-    for line in pages.elenkosmos_bar("") + pages.site_header(b, ""):
+    for line in pages.elenkosmos_bar("", "") + pages.site_header(b, ""):
         w(line)
     w("<main>")
 

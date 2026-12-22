@@ -756,6 +756,7 @@ def check():
                 continue
             links += 1
             path, _, frag = link.partition("#")
+            path = path.partition("?")[0]
             target = os.path.normpath(os.path.join(os.path.dirname(md), path)) if path else md
             if os.path.isdir(target) and md.endswith(".html"):
                 target = os.path.join(target, "index.html")

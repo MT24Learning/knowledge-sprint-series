@@ -232,13 +232,13 @@ def head(b, *, title, description, path, image, image_size, depth, jsonld, kind=
         f'<link rel="icon" href="{up}img/brand/favicon.svg" type="image/svg+xml">',
         f'<link rel="apple-touch-icon" href="{up}img/brand/apple-touch-icon.png">',
         f'<link rel="preload" href="{up}fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>',
-        f'<link rel="stylesheet" href="{up}style.css">',
+        f'<link rel="stylesheet" href="{up}{design(b, "style.css")}">',
         '<script>document.documentElement.classList.add("js")</script>',
     ]
     for block in jsonld:
         w.append('<script type="application/ld+json">' + json.dumps(block, ensure_ascii=False) + "</script>")
     w += ["</head>", '<body class="page">', '<a class="skip" href="#main">Skip to the text</a>']
-    w += elenkosmos_bar(path)
+    w += elenkosmos_bar(path, up)
     w += site_header(b, up)
     return w
 
@@ -249,17 +249,28 @@ BRANCHES = [("Learning", "https://mt24learning.github.io/knowledge-sprint-series
             ("Apps", ELENKOSMOS + "#apps"), ("Signature", ELENKOSMOS + "signature/"), ("Ethos", ELENKOSMOS + "ethos/")]
 
 
-def elenkosmos_bar(path):
-    """The line above the header, the same on every MT24 site: MT24 Elenkosmos and its branches."""
-    here = "Lab" if path == "lab/" else "Learning"
-    current = "page" if path in ("", "lab/") else "true"
-    w = ['<nav class="elenkosmos" aria-label="MT24 Elenkosmos">', '  <div class="wrap">',
-         f'    <a class="house" href="{ELENKOSMOS}">MT24 Elenkosmos</a>', "    <ul>"]
-    for label, url in BRANCHES:
-        mark = f' aria-current="{current}"' if label == here else ""
-        w.append(f'      <li><a href="{url}"{mark}>{label}</a></li>')
-    w += ["    </ul>", "  </div>", "</nav>"]
+def elenkosmos_bar(path, up):
+    """The line above the header, the same on every MT24 site: MT24 Elenkosmos and its branches, five planets on
+    one orbit. The light reaches the branch you are in; on arrival at the series or at the Lab it travels there."""
+    here = 1 if path == "lab/" else 0
+    arrival = path in ("", "lab/")
+    arc = 'd="M0 15Q50 -1 100 15"'
+    w = [f'<nav class="elenkosmos{" arrive" if arrival else ""}" aria-label="MT24 Elenkosmos">', '  <div class="wrap">',
+         f'    <a class="house" href="{ELENKOSMOS}"><img src="{up}img/brand/elenkosmos.webp" width="720" height="100" '
+         'alt="MT24 Elenkosmos"></a>',
+         '    <div class="sky">',
+         f'    <svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path {arc}/>'
+         f'<path class="lit" style="--here: {10 + 20 * here}%" {arc}/></svg>', "    <ul>"]
+    for i, (label, url) in enumerate(BRANCHES):
+        mark = f' aria-current="{"page" if arrival else "true"}"' if i == here else ""
+        w.append(f'      <li><a href="{url}"{mark}><i></i>{label}</a></li>')
+    w += ["    </ul>", "    </div>", "  </div>", "</nav>"]
     return w
+
+
+def design(b, name):
+    """A design file's address, stamped with its content, so a browser never pairs a new page with an old file."""
+    return f'{name}?v={b.sha256(os.path.join(b.ROOT, "docs", name))[:8]}'
 
 
 NAV = [("#phases", "Phases"), ("lab/", "MT24 Lab"), ("#results", "Results"), ("#sprint", "How it works"),
@@ -339,7 +350,7 @@ def site_footer(b, up):
         '  <div class="foot-row foot-legal">',
         "    <p>" + " · ".join(f'<a href="{up}{P["path"]}">{e(P["title"])}</a>' for P in load_policies()) + "</p>",
         f'    <p>Contact: <a href="mailto:{b.EMAIL}">{b.EMAIL}</a></p>',
-        "  </div>", "  </div>", "</footer>", f'<script src="{up}site.js" defer></script>', "</body>", "</html>",
+        "  </div>", "  </div>", "</footer>", f'<script src="{up}{design(b, "site.js")}" defer></script>', "</body>", "</html>",
     ]
 
 
@@ -1036,7 +1047,7 @@ def search_page(b):
     w = head(b, title="Search · Knowledge Sprint Series", description="Search the text of every sprint and phase "
              "summary of the Knowledge Sprint Series: concepts, checked claims, numbers and sources.",
              path="search/", image="img/brand/social.png", image_size=(1280, 640), depth=1, jsonld=[ld], kind="website")
-    w.insert(w.index('<link rel="stylesheet" href="../style.css">'), '<link rel="stylesheet" href="../pagefind/pagefind-ui.css">')
+    w.insert(w.index(f'<link rel="stylesheet" href="../{design(b, "style.css")}">'), '<link rel="stylesheet" href="../pagefind/pagefind-ui.css">')
     base = site_path(b)
     w += ['<main id="main" class="text-page search-page">',
           '<nav class="crumbs wrap" aria-label="Breadcrumb">',
@@ -1074,7 +1085,7 @@ def not_found_page(b):
          '<meta name="viewport" content="width=device-width, initial-scale=1">',
          "<title>Page not found · Knowledge Sprint Series</title>", '<meta name="robots" content="noindex">',
          f'<link rel="icon" href="{base}img/brand/favicon.svg" type="image/svg+xml">',
-         f'<link rel="stylesheet" href="{base}style.css">', "</head>", '<body class="page">',
+         f'<link rel="stylesheet" href="{base}{design(b, "style.css")}">', "</head>", '<body class="page">',
          '<main id="main" class="text-page lost">', '  <div class="wrap">',
          f'    <p class="lost-back">{back_link(base, "the series")}</p>',
          '    <p class="label">404 · not found</p>',
