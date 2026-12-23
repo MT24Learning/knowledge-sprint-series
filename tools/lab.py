@@ -57,7 +57,7 @@ CAST = [
     ("basanos", "Basanos", "Guest · The Examiners · from Episode 14",
      "His name is the Greek βάσανος, “touchstone”: the dark stone on which gold was rubbed, because the streak it leaves shows "
      "what it is made of. Anatropē’s cousin, a block of black stone with a vein of gold. He says little, and you hear his steps "
-     "first. His line: “Does it hold?”",
+     "first.",
      "Basanos, a tall block of black stone with a glowing vein of gold, a pale carved face with a calm smile, stone fists "
      "and a dark red cloak."),
     ("exetasis", "Exetasis", "Guest · The Examiners · from Episode 16",
@@ -76,6 +76,19 @@ CAST = [
 EIGHT = ["peira", "krisis", "skepsis", "diakrisis", "dokimasia", "episkepsis", "basanos", "exetasis"]
 ASKS = ["Are you sure?", "What would show you that you are wrong?", "Have you looked for it?"]
 ELENCHUS_LINE = "That contradicts what you said."
+# Basanos has a card of his own too: the gate he fills, and under his feet the touchstone, where the visitor rubs two lumps that look
+# alike. The streaks are true to the metals: gold leaves a golden line, pyrite a greenish black one (geology.com, streak test).
+BASANOS_LINE = "Does it hold?"
+LUMPS = [("gold", "First lump", "Gold."), ("pyrite", "Second lump", "Fool’s gold.")]
+# The founders share the first card. Claims they made on camera, two each, from episodes that are out: who, episode, the claim, how the
+# other one overturned it. LEADS: the guests with a card of their own; they stand right after the founders.
+OVERTURNED = [
+    ("mt", 2, "Positive test! It catches 90% of cases. I’m 90% sick!", "1 in 100 sick, 5% false alarms? About 15%."),
+    ("cl", 4, "In code, 0.1 + 0.2 equals 0.3. True.", "Run it. False! 0.30000000000000004."),
+    ("mt", 3, "I’m 98% sure of everything I say.", "People’s 98% ranges missed the truth about 40% of the time."),
+    ("cl", 6, "So a rejected idea is always right!", "Perpetual motion was rejected too, and it’s still wrong."),
+]
+LEADS = ["elenchus", "basanos"]
 STEPS = [
     ("One phase", "Each episode covers one phase of the series, in that phase’s colours, in about two minutes."),
     ("A claim, then a check", "One of them says what many people believe; the other checks it against the sources. "
@@ -129,6 +142,13 @@ def media(b):
             webp(b, f"cast-{key}.png", f"{MEDIA}/cast-{key}.webp", 480)
     for name, width in (("elenchus-arch", 960), ("elenchus-figure", 640), ("elenchus-star", 200)):
         webp(b, f"{name}.png", f"{MEDIA}/{name}.webp", width)
+    for name, width in (("gate", 1000), ("figure", 640), ("grain", 480), ("gold", 180), ("pyrite", 180), ("streak-gold", 1000), ("streak-pyrite", 1000)):
+        webp(b, f"basanos-{name}.png", f"{MEDIA}/basanos-{name}.webp", width)
+    for who in ("mt24", "anatrope"):
+        for mood in ("calm", "claim", "oops", "check"):
+            webp(b, f"founders-{who}-{mood}.png", f"{MEDIA}/founders-{who}-{mood}.webp", 520)
+    for name, width in (("wide", 2208), ("middle", 1528), ("tall", 716)):
+        webp(b, f"founders-band-{name}.png", f"{MEDIA}/founders-band-{name}.webp", width)
     for key in EIGHT:
         webp(b, f"seal-{key}.png", f"{MEDIA}/seal-{key}.webp", 160)
     for ep in L.EPISODES:
@@ -138,6 +158,59 @@ def media(b):
 
 
 # ---------------------------------------------------------------- page
+
+def founders_card():
+    """The first card: MT24 on one side, Anatropē on the other, and between them a claim that the visitor overturns."""
+    mt, cl = CAST[0], CAST[1]
+    w = ['      <article class="cast-card founders reveal" id="cast-founders" data-who="mt">',
+         "        <header><p>The founders · since Episode 0</p>",
+         '          <h3><span class="mt">MT24</span> <i>&amp;</i> <span class="cl">Anatropē</span></h3></header>']
+    for who, (key, name, _, _, alt) in (("mt", mt), ("cl", cl)):
+        w.append(f'        <div class="host {who}">')
+        for mood in ("calm", "claim", "oops", "check"):
+            w.append(f'          <img class="{mood}" src="media/founders-{key}-{mood}.webp" width="520" height="616" loading="lazy" '
+                     f'alt="{e(alt) if mood == "calm" else ""}">')
+        w.append("        </div>")
+    w += ['        <div class="ring">', '          <ol class="claims">']
+    for k, (who, n, claim, turn) in enumerate(OVERTURNED):
+        a, z = ("MT24", "Anatropē") if who == "mt" else ("Anatropē", "MT24")
+        w += [f'            <li class="{who}{" now" if k == 0 else ""}">',
+              f'              <div class="say"><p>{a} claims · Episode {n}</p><blockquote>“{e(claim)}”</blockquote></div>',
+              f'              <div class="turn"><p>{z} overturns it</p><blockquote>“{e(turn)}”</blockquote></div>',
+              "            </li>"]
+    w += ["          </ol>", '          <button type="button" class="over">Overturn it</button>',
+          '          <p class="sr-only" role="status"></p>', "        </div>", '        <div class="both">']
+    for who, greek, (key, name, role, text, _) in (("mt", "", mt), ("cl", ' <span lang="grc">ἀνατροπή</span>', cl)):
+        w += [f'        <div class="about {who}" id="cast-{key}">',
+              f"          <h4>{e(name)}{greek}</h4><p class=\"role\">{e(role)}</p>", f"          <p>{e(text)}</p>", "        </div>"]
+    w += ["        </div>", '        <p class="pact">They share the mistakes, half each. That is the partnership. '
+          "<span>The frame is a Möbius band: two colours, one side.</span></p>", "      </article>"]
+    return w
+
+
+def basanos_card(key, name, role, text, alt):
+    """The card of Basanos: his gate, few words, and the touchstone to try. Each lump is a range input; site.js draws its streak."""
+    w = [f'      <article class="cast-card {key} reveal" id="cast-{key}">',
+         '        <div class="gate">',
+         '          <img class="wall" src="media/basanos-gate.webp" width="1000" height="1000" loading="lazy" alt="">',
+         f'          <img class="figure" src="media/basanos-figure.webp" width="640" height="768" loading="lazy" alt="{e(alt)}">',
+         "        </div>",
+         '        <div class="words">',
+         f'          <hgroup><h3>{e(name)} <span lang="grc">βάσανος</span></h3><p>{e(role)}</p></hgroup>',
+         f'          <p class="line">“{e(BASANOS_LINE)}”</p>',
+         f"          <p>{e(text)}</p>",
+         "        </div>",
+         '        <div class="stone">',
+         '          <p class="try">Two lumps. Both shine. Rub them on the stone:</p>']
+    for kind, label, verdict in LUMPS:
+        w += [f'          <div class="rub {kind}">',
+              f'            <label for="rub-{kind}">{e(label)}</label>',
+              f'            <div class="lane"><input type="range" id="rub-{kind}" min="0" max="100" value="0" autocomplete="off"></div>',
+              f'            <output for="rub-{kind}">{e(verdict)}</output>',
+              "          </div>"]
+    w += ['          <p class="now">Now, your claim.</p>', "        </div>", "      </article>"]
+    return w
+
 
 def elenchus_card(key, name, role, text, alt):
     """The card of Elenchus: the arch of stars on one side, his words on the other."""
@@ -337,10 +410,14 @@ def page(b, texts):
           '    <h2 id="cast-title">Meet the cast</h2>',
           '    <p class="sub">Two hosts, MT24 and Anatropē. From Episode 5 on, a guest joins them: The Examiners, characters '
           "named after Greek words for testing.</p>",
-          '    <div class="cast">']
-    for key, name, role, text, alt in CAST:
-        if key == "elenchus":
-            w += elenchus_card(key, name, role, text, alt)
+          '    <div class="cast leads">']
+    w += founders_card()
+    cards = {c[0]: c for c in CAST}
+    for key in LEADS:
+        w += {"basanos": basanos_card, "elenchus": elenchus_card}[key](*cards[key])
+    w += ["    </div>", '    <div class="cast">']
+    for key, name, role, text, alt in CAST[2:]:
+        if key in LEADS:
             continue
         w += [f'      <article class="cast-card {key} reveal" id="cast-{key}">',
               f'        <img src="media/cast-{key}.webp" width="480" height="576" loading="lazy" alt="{e(alt)}">',

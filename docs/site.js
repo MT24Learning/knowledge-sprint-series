@@ -20,6 +20,41 @@
     meters.forEach(function (el) { io.observe(el); });
   }
 
+  // The founders: overturn a claim, then take the next one. Two claims are his, two are Anatropē's.
+  document.querySelectorAll(".founders").forEach(function (card) {
+    var items = card.querySelectorAll(".claims li"), button = card.querySelector(".over"), said = card.querySelector("[role=status]"), at = 0;
+    button.addEventListener("click", function () {
+      if (!card.classList.contains("turned")) {
+        card.classList.add("turned");
+        button.textContent = "Next claim";
+        said.textContent = items[at].querySelector(".turn").textContent;
+        return;
+      }
+      items[at].classList.remove("now");
+      at = (at + 1) % items.length;
+      items[at].classList.add("now");
+      card.classList.remove("turned");
+      card.dataset.who = items[at].classList.contains("mt") ? "mt" : "cl";
+      button.textContent = "Overturn it";
+      said.textContent = items[at].querySelector(".say").textContent;
+    });
+  });
+
+  // Basanos: rub a lump on the touchstone. The streak stays where the lump has been, and the stone answers at the end.
+  document.querySelectorAll(".rub").forEach(function (rub) {
+    var input = rub.querySelector("input"), out = rub.querySelector("output"), verdict = out.textContent, far = 0;
+    out.textContent = "";
+    var sync = function () {
+      far = Math.max(far, input.value / 100);
+      rub.style.setProperty("--far", far);
+      rub.classList.toggle("used", far > 0);
+      if (rub.classList.contains("gold")) rub.closest(".basanos").style.setProperty("--gold", far);
+      if (far > .96 && !out.textContent) { out.textContent = verdict; rub.classList.add("done"); }
+    };
+    input.addEventListener("input", sync);
+    sync();
+  });
+
   document.querySelectorAll("[data-copy]").forEach(function (button) {
     button.addEventListener("click", function () {
       var source = document.getElementById(button.getAttribute("data-copy"));

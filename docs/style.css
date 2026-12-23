@@ -848,12 +848,169 @@ header nav a[href$="lab/"]::before {
 .cast-card.episkepsis { background: radial-gradient(420px 260px at 0% 100%, rgba(240, 170, 70, .22), transparent 70%), var(--navy); }
 .cast-card.episkepsis > img { background: radial-gradient(closest-side, rgba(255, 196, 104, .42), transparent); }
 .cast-card.episkepsis hgroup p { color: #ffc76b; }
-.cast-card.basanos { background: radial-gradient(420px 260px at 0% 100%, rgba(160, 34, 44, .30), transparent 70%), linear-gradient(105deg, #0a0c15, #161a29 60%, var(--navy)); border-color: rgba(255, 204, 87, .38); }
-.cast-card.basanos > img { background: radial-gradient(closest-side, rgba(255, 206, 110, .40), transparent); }
-.cast-card.basanos hgroup p { color: #ffd77a; }
 .cast-card.exetasis { background: radial-gradient(420px 260px at 0% 100%, rgba(38, 138, 150, .34), transparent 70%), var(--navy); }
 .cast-card.exetasis > img { background: radial-gradient(closest-side, rgba(120, 206, 214, .34), transparent); }
 .cast-card.exetasis hgroup p { color: #7fd6de; }
+
+/* The founders: MT24 and Anatropē share the first card. The frame is a Möbius band (an odd number of half turns): two colours, one side.
+   Between them, a claim from an episode; the visitor overturns it, and the one who was wrong knows it. */
+.leads { margin-bottom: 24px; }
+.cast-card.founders {
+  --mt: #22e6d4; --cl: #ff9677; --band: url("lab/media/founders-band-wide.webp");
+  position: relative; isolation: isolate; grid-column: 1 / -1; overflow: visible; padding: 50px 46px 40px; border: 0; background: none;
+  grid-template-columns: 290px minmax(0, 1fr) 290px; grid-template-rows: auto; gap: 0 26px; align-items: end;
+}
+.founders::before { content: ""; position: absolute; inset: 14px; z-index: -2; border-radius: 34px;
+  background: radial-gradient(46% 62% at 15% 56%, rgba(34, 230, 212, .30), transparent 72%), radial-gradient(46% 62% at 85% 56%, rgba(255, 130, 96, .34), transparent 72%), linear-gradient(100deg, #06223f, #0b1838 48%, #2a1430); }
+.founders::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--band) 0 0 / 100% 100% no-repeat; }
+.founders header { grid-column: 1 / -1; padding: 0; border: 0; text-align: center; }
+.founders header p { font: 500 13px/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: #fff1d6; }
+.founders h3 { margin-top: 8px; font-size: clamp(40px, 6.2vw, 74px); letter-spacing: -.035em; line-height: 1.05; }
+.founders h3 i { font: italic 400 .7em/1 var(--serif); color: #fff1d6; }
+.founders :is(h3, h4) .mt, .founders .about.mt h4 { color: var(--mt); }
+.founders :is(h3, h4) .cl, .founders .about.cl h4 { color: var(--cl); }
+.founders .host { position: relative; grid-row: 2; margin-top: -34px; }
+.founders .host.cl { grid-column: 3; }
+.founders .host img { display: block; width: 100%; opacity: 0; transition: opacity .16s; }
+.founders .host img + img { position: absolute; inset: 0; }
+.founders .host.mt img { mask-image: linear-gradient(#000 88%, transparent); }
+.founders:not(.turned)[data-who="mt"] :is(.mt .claim, .cl .calm), .founders.turned[data-who="mt"] :is(.mt .oops, .cl .check),
+.founders:not(.turned)[data-who="cl"] :is(.cl .claim, .mt .calm), .founders.turned[data-who="cl"] :is(.cl .oops, .mt .check) { opacity: 1; }
+.founders .ring { grid-column: 2; grid-row: 2; align-self: center; margin-top: 18px; margin-bottom: 20px; display: grid; justify-items: center; gap: 26px; }
+.founders .claims { display: grid; width: 100%; margin: 0; padding: 0; list-style: none; perspective: 1100px; }
+.founders .claims li { grid-area: 1 / 1; display: grid; transform-style: preserve-3d; transition: transform .62s cubic-bezier(.5, -.2, .3, 1.25); }
+.js .founders .claims li:not(.now) { visibility: hidden; transition: none; }
+.founders.turned .claims .now { transform: rotateX(-180deg); }
+.founders .claims li > div { grid-area: 1 / 1; display: grid; align-content: center; gap: 12px; min-height: 216px; padding: 24px 28px; border-radius: 20px; text-align: center; backface-visibility: hidden; color: #071733; }
+.founders .claims .turn { transform: rotateX(180deg); }
+.founders .mt .say, .founders .claims .cl .turn { background: linear-gradient(160deg, #b9fff6, var(--mt)); box-shadow: 0 18px 50px -18px rgba(34, 230, 212, .75); }
+.founders .claims .cl .say, .founders .mt .turn { background: linear-gradient(160deg, #ffd9c9, var(--cl)); box-shadow: 0 18px 50px -18px rgba(255, 130, 96, .8); }
+.founders .claims p { font: 700 12px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.founders blockquote { margin: 0; font: italic 600 clamp(22px, 2.3vw, 28px)/1.25 var(--serif); text-wrap: balance; overflow-wrap: anywhere; }
+.founders .over { padding: 12px 28px; border: 2px solid #fff1d6; border-radius: 999px; font: 700 16px/1.3 var(--sans); color: #fff1d6; background: rgba(6, 17, 39, .55); cursor: pointer; transition: background .18s, color .18s; }
+.founders .over:hover { color: #061127; background: #fff1d6; }
+.founders .over:focus-visible { border-radius: 999px; outline-color: #fff; }
+.founders .both { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 44px; }
+.founders .about { padding-top: 18px; border-top: 2px solid color-mix(in srgb, var(--mt) 55%, transparent); scroll-margin-top: 90px; }
+.founders .about.cl { border-color: color-mix(in srgb, var(--cl) 55%, transparent); }
+.founders h4 { margin: 0; font-size: 26px; line-height: 1.15; }
+.founders h4 span { font: 400 .8em/1 var(--serif); color: #fff1d6; }
+.founders .about .role { margin-top: 6px; font: 500 12px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #fff1d6; }
+.founders .about p:last-child { margin-top: 10px; font-size: 16px; color: #cfd8ea; text-wrap: pretty; }
+.founders .pact { grid-column: 1 / -1; margin-top: 26px; font: italic 600 22px/1.35 var(--serif); text-align: center; color: #fff; }
+.founders .pact span { display: block; margin-top: 6px; font: 400 14px/1.5 var(--sans); color: #a9b6cf; }
+html:not(.js) .founders .over { display: none; }
+html:not(.js) .founders .claims li { grid-area: auto; gap: 8px; margin-bottom: 14px; }
+html:not(.js) .founders .claims li > div { grid-area: auto; min-height: 0; transform: none; }
+@media (prefers-reduced-motion: reduce) { .founders .claims li, .founders .host img { transition: none; } }
+@media (max-width: 960px) {
+  .cast-card.founders { --band: url("lab/media/founders-band-middle.webp"); grid-template-columns: 1fr 1fr; padding: 48px 40px 42px; }
+  .founders .host { margin-top: 0; }
+  .founders .host.cl { grid-column: 2; }
+  .founders .host img { max-width: 290px; margin: 0 auto; }
+  .founders .host img + img { inset: 0; }
+  .founders .ring { grid-column: 1 / -1; grid-row: 3; width: 100%; margin-top: -22px; }
+  .founders .both { margin-top: 30px; gap: 26px; }
+  .founders .claims li > div { min-height: 172px; }
+}
+@media (max-width: 640px) {
+  .cast-card.founders { --band: url("lab/media/founders-band-tall.webp"); padding: 42px 33px 40px; gap: 0 8px; }
+  .founders header p { font-size: 11.5px; letter-spacing: .06em; }
+  .founders .claims li > div { min-height: 196px; padding: 20px 18px; }
+  .founders .both { grid-template-columns: 1fr; }
+}
+
+/* Basanos: a card of his own. A slab of black stone with broken corners and his vein of gold for a frame, the gate he fills,
+   and under his feet the touchstone, where two lumps that look alike are rubbed. --far: how far a lump has been rubbed; --gold: the first one. */
+.cast-card.basanos {
+  --gold: 0; --rim: 20px;
+  position: relative; isolation: isolate; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr); grid-template-rows: auto auto; gap: 0; align-items: stretch;
+  padding: var(--rim); border: 0; border-radius: 0; background: #0b0d16;
+  clip-path: polygon(26px 0, 38% 0, 38.6% 5px, 40% 0, calc(100% - 46px) 0, calc(100% - 30px) 9px, calc(100% - 12px) 13px, 100% 40px, 100% 61%, calc(100% - 5px) 62%, 100% 63.4%, 100% calc(100% - 28px),
+    calc(100% - 17px) calc(100% - 12px), calc(100% - 38px) 100%, 72% 100%, 71.2% calc(100% - 5px), 70% 100%, 44px 100%, 26px calc(100% - 14px), 9px calc(100% - 19px), 0 calc(100% - 48px), 0 34%, 5px 33.2%, 0 32%, 0 30px, 11px 12px);
+}
+.cast-card.basanos::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(160deg, rgba(92, 102, 138, .55), rgba(30, 34, 52, .30) 34%, rgba(5, 6, 12, .35) 70%, rgba(60, 66, 92, .45)), url("lab/media/basanos-grain.webp"), #11131e; }
+.cast-card.basanos::after { /* the vein runs around the slab */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 24' preserveAspectRatio='none' fill='none' stroke-linejoin='miter'%3E%3Cpath d='M0 12 14 16 60 15 106 5 120 16 142 13 188 9 218 4 282 18 328 12 337 16 383 18 392 15 422 19 444 10 490 17 504 11 518 19 582 18 612 6 658 6 704 7 734 19 764 11 828 14 842 9 856 12 920 10 934 10 980 13 1000 12' stroke='%23ffcc57' stroke-width='8' stroke-opacity='.12' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 12 14 16 60 15 106 5 120 16 142 13 188 9 218 4 282 18 328 12 337 16 383 18 392 15 422 19 444 10 490 17 504 11 518 19 582 18 612 6 658 6 704 7 734 19 764 11 828 14 842 9 856 12 920 10 934 10 980 13 1000 12' stroke='%23150d04' stroke-width='4.4' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 12 14 16 60 15 106 5 120 16 142 13 188 9 218 4 282 18 328 12 337 16 383 18 392 15 422 19 444 10 490 17 504 11 518 19 582 18 612 6 658 6 704 7 734 19 764 11 828 14 842 9 856 12 920 10 934 10 980 13 1000 12' stroke='%23c98f2e' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 12 14 16 60 15 106 5 120 16 142 13 188 9 218 4 282 18 328 12 337 16 383 18 392 15 422 19 444 10 490 17 504 11 518 19 582 18 612 6 658 6 704 7 734 19 764 11 828 14 842 9 856 12 920 10 934 10 980 13 1000 12' stroke='%23ffe08a' stroke-width='0.9' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 -1px / 100% 24px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 24' preserveAspectRatio='none' fill='none' stroke-linejoin='miter'%3E%3Cpath d='M0 12 14 12 28 16 37 20 83 19 113 5 127 9 191 9 200 7 264 10 328 18 350 18 359 19 373 12 395 8 404 8 426 15 472 11 486 9 532 18 596 11 660 8 690 9 754 18 763 10 809 19 818 7 864 13 886 10 908 4 938 13 952 13 966 12 975 16 1000 12' stroke='%23ffcc57' stroke-width='8' stroke-opacity='.12' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 12 14 12 28 16 37 20 83 19 113 5 127 9 191 9 200 7 264 10 328 18 350 18 359 19 373 12 395 8 404 8 426 15 472 11 486 9 532 18 596 11 660 8 690 9 754 18 763 10 809 19 818 7 864 13 886 10 908 4 938 13 952 13 966 12 975 16 1000 12' stroke='%23150d04' stroke-width='4.4' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 12 14 12 28 16 37 20 83 19 113 5 127 9 191 9 200 7 264 10 328 18 350 18 359 19 373 12 395 8 404 8 426 15 472 11 486 9 532 18 596 11 660 8 690 9 754 18 763 10 809 19 818 7 864 13 886 10 908 4 938 13 952 13 966 12 975 16 1000 12' stroke='%23c98f2e' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 12 14 12 28 16 37 20 83 19 113 5 127 9 191 9 200 7 264 10 328 18 350 18 359 19 373 12 395 8 404 8 426 15 472 11 486 9 532 18 596 11 660 8 690 9 754 18 763 10 809 19 818 7 864 13 886 10 908 4 938 13 952 13 966 12 975 16 1000 12' stroke='%23ffe08a' stroke-width='0.9' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 calc(100% + 1px) / 100% 24px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 1000' preserveAspectRatio='none' fill='none' stroke-linejoin='miter'%3E%3Cpath d='M12 0 17 30 15 52 17 116 5 162 19 226 17 248 15 262 8 292 20 301 11 323 11 353 15 375 20 439 13 469 18 533 13 579 20 593 18 639 13 648 12 712 5 758 14 772 15 802 12 824 14 838 13 860 14 874 5 883 7 929 17 943 8 952 19 998 12 1000' stroke='%23ffcc57' stroke-width='8' stroke-opacity='.12' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M12 0 17 30 15 52 17 116 5 162 19 226 17 248 15 262 8 292 20 301 11 323 11 353 15 375 20 439 13 469 18 533 13 579 20 593 18 639 13 648 12 712 5 758 14 772 15 802 12 824 14 838 13 860 14 874 5 883 7 929 17 943 8 952 19 998 12 1000' stroke='%23150d04' stroke-width='4.4' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M12 0 17 30 15 52 17 116 5 162 19 226 17 248 15 262 8 292 20 301 11 323 11 353 15 375 20 439 13 469 18 533 13 579 20 593 18 639 13 648 12 712 5 758 14 772 15 802 12 824 14 838 13 860 14 874 5 883 7 929 17 943 8 952 19 998 12 1000' stroke='%23c98f2e' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M12 0 17 30 15 52 17 116 5 162 19 226 17 248 15 262 8 292 20 301 11 323 11 353 15 375 20 439 13 469 18 533 13 579 20 593 18 639 13 648 12 712 5 758 14 772 15 802 12 824 14 838 13 860 14 874 5 883 7 929 17 943 8 952 19 998 12 1000' stroke='%23ffe08a' stroke-width='0.9' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") -1px 0 / 24px 100% no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 1000' preserveAspectRatio='none' fill='none' stroke-linejoin='miter'%3E%3Cpath d='M12 0 14 46 6 68 4 132 18 154 7 218 7 282 20 346 18 392 9 401 19 431 13 445 15 509 7 518 19 532 15 541 19 563 18 593 9 607 10 637 7 683 6 692 5 738 9 752 14 761 4 825 15 839 9 869 9 891 17 905 12 935 9 949 12 958 15 972 12 1000' stroke='%23ffcc57' stroke-width='8' stroke-opacity='.12' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M12 0 14 46 6 68 4 132 18 154 7 218 7 282 20 346 18 392 9 401 19 431 13 445 15 509 7 518 19 532 15 541 19 563 18 593 9 607 10 637 7 683 6 692 5 738 9 752 14 761 4 825 15 839 9 869 9 891 17 905 12 935 9 949 12 958 15 972 12 1000' stroke='%23150d04' stroke-width='4.4' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M12 0 14 46 6 68 4 132 18 154 7 218 7 282 20 346 18 392 9 401 19 431 13 445 15 509 7 518 19 532 15 541 19 563 18 593 9 607 10 637 7 683 6 692 5 738 9 752 14 761 4 825 15 839 9 869 9 891 17 905 12 935 9 949 12 958 15 972 12 1000' stroke='%23c98f2e' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M12 0 14 46 6 68 4 132 18 154 7 218 7 282 20 346 18 392 9 401 19 431 13 445 15 509 7 518 19 532 15 541 19 563 18 593 9 607 10 637 7 683 6 692 5 738 9 752 14 761 4 825 15 839 9 869 9 891 17 905 12 935 9 949 12 958 15 972 12 1000' stroke='%23ffe08a' stroke-width='0.9' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") calc(100% + 1px) 0 / 24px 100% no-repeat;
+}
+.basanos .gate { position: relative; grid-column: 2; grid-row: 1; aspect-ratio: 1; overflow: hidden; }
+.basanos .gate::after { /* he is lit by the gold that is rubbed */
+  content: ""; position: absolute; inset: 22% 21% 0; background: radial-gradient(62% 62% at 50% 58%, rgba(255, 226, 150, .95), rgba(255, 178, 58, .62) 52%, transparent); opacity: var(--gold);
+}
+.basanos .gate img { position: absolute; }
+.basanos .wall { inset: 0; width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(90deg, transparent, #000 20%); }
+.basanos .figure { z-index: 1; left: 20%; bottom: 0; width: 60%; }
+.basanos .words { grid-column: 1; grid-row: 1; align-self: center; padding: 34px 6px 34px 30px; }
+.basanos h3 { font-size: clamp(42px, 5.6vw, 66px); letter-spacing: -.03em; }
+.basanos h3 span { font: 400 .46em/1 var(--serif); font-style: normal; letter-spacing: 0; color: #ffd77a; white-space: nowrap; }
+.cast-card.basanos hgroup p { color: #ffd77a; text-wrap: balance; }
+.basanos .words > p { margin-top: 22px; color: #c5cadb; font-size: 17px; text-wrap: pretty; }
+.basanos .words > .line { margin-top: 30px; font: italic 600 clamp(36px, 4.6vw, 56px)/1.08 var(--serif); color: #fff; text-shadow: 0 0 34px rgba(255, 204, 87, calc(.25 + .6 * var(--gold))); }
+.basanos .stone {
+  grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 40px; padding: 24px 30px 26px; position: relative;
+  background: linear-gradient(rgba(255, 214, 130, .30), transparent 3px), url("lab/media/basanos-grain.webp") 90px 40px, linear-gradient(#1c1f2c, #0e1019 34%, #090a11); box-shadow: 0 -16px 34px rgba(0, 0, 0, .55);
+}
+.basanos .stone .try { grid-column: 1 / -1; font: 500 13px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #ffd77a; }
+.basanos .rub { --far: 0; display: grid; grid-template-columns: 1fr auto; align-items: end; }
+.basanos .rub label { font-size: 15px; line-height: 31px; color: #c5cadb; }
+.basanos .rub output { grid-area: 1 / 2; min-height: 31px; font: italic 600 24px/31px var(--serif); color: #ffd77a; }
+.basanos .rub.pyrite output { color: #a9b89f; }
+.basanos .lane { position: relative; grid-column: 1 / -1; height: 76px; }
+.basanos .lane::before { /* where to rub */
+  content: ""; position: absolute; inset: 50% 8px auto 86px; height: 2px; background: repeating-linear-gradient(90deg, rgba(197, 202, 219, .5) 0 10px, transparent 10px 20px); transition: opacity .3s;
+}
+.basanos .used .lane::before { opacity: 0; }
+.basanos .lane::after {
+  content: ""; position: absolute; inset: 0 0 0 30px; background: url("lab/media/basanos-streak-gold.webp") 0 50% / 100% 72px no-repeat;
+  clip-path: inset(0 calc(100% - 8px - (100% - 46px) * var(--far)) 0 0);
+}
+.basanos .pyrite .lane::after { background-image: url("lab/media/basanos-streak-pyrite.webp"); }
+html:not(.js) .basanos .rub { --far: 1; }
+.basanos .rub input { position: relative; z-index: 1; appearance: none; display: block; width: 100%; height: 100%; margin: 0; border: 0; background: none; cursor: grab; touch-action: pan-y; }
+.basanos .rub input:active { cursor: grabbing; }
+.basanos .rub input::-webkit-slider-runnable-track { height: 64px; background: none; }
+.basanos .rub input::-moz-range-track { height: 64px; background: none; }
+.basanos .rub input::-webkit-slider-thumb { appearance: none; width: 76px; height: 64px; border: 0; border-radius: 26px; background: url("lab/media/basanos-gold.webp") 50% / contain no-repeat; }
+.basanos .rub input::-moz-range-thumb { width: 76px; height: 64px; border: 0; border-radius: 26px; background: url("lab/media/basanos-gold.webp") 50% / contain no-repeat; }
+.basanos .pyrite input::-webkit-slider-thumb { background-image: url("lab/media/basanos-pyrite.webp"); }
+.basanos .pyrite input::-moz-range-thumb { background-image: url("lab/media/basanos-pyrite.webp"); }
+.basanos .rub input:focus-visible { outline: 2px solid #ffd77a; outline-offset: 0; border-radius: 12px; }
+.basanos .stone .now { grid-column: 1 / -1; justify-self: center; font: italic 600 26px/1.3 var(--serif); color: #fff; visibility: hidden; opacity: 0; transition: opacity .8s ease .5s; }
+.basanos .stone:has(.gold.done):has(.pyrite.done) .now { visibility: visible; opacity: 1; }
+@media (prefers-reduced-motion: no-preference) { /* he lands, the ground answers, and only then the line */
+  .js .basanos.on .figure { animation: bas-land .5s cubic-bezier(.6, 0, 1, .6) both .25s; }
+  .js .basanos.on :is(.wall, .words, .stone) { animation: bas-shake .42s linear .74s; }
+  .js .basanos.on .line { animation: bas-line 1s ease both 1.5s; }
+  .js .basanos.on::after { animation: bas-vein 2.2s ease-out both .74s; }
+  @keyframes bas-land { from { translate: 0 -9%; opacity: 0; } 40% { opacity: 1; } to { translate: 0 0; } }
+  @keyframes bas-shake { 12% { translate: 0 7px; } 30% { translate: 0 -5px; } 50% { translate: 0 3px; } 72% { translate: 0 -2px; } }
+  @keyframes bas-line { from { opacity: 0; } }
+  @keyframes bas-vein { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+}
+@media (max-width: 960px) {
+  .cast-card.basanos { --rim: 16px; grid-template-columns: minmax(0, 1fr); }
+  .basanos :is(.gate, .words) { grid-column: 1; grid-row: auto; }
+  .basanos .wall { mask-image: linear-gradient(#000 78%, rgba(0, 0, 0, .35)); }
+  .basanos .words { padding: 26px 22px 30px; }
+}
+@media (max-width: 640px) {
+  .basanos .stone { grid-template-columns: 1fr; gap: 12px; padding: 22px 18px 24px; }
+  .basanos .words { padding: 22px 14px 26px; }
+  .cast-card.basanos hgroup p { font-size: 11.5px; letter-spacing: .02em; }
+}
+
+/* Exetasis, while she is alone on the last row: her card is the open page of the notebook */
+@media (min-width: 961px) {
+  .cast-card.exetasis:last-child:nth-child(odd) {
+    grid-column: 1 / -1; grid-template-columns: 200px minmax(0, 66ch); column-gap: 60px;
+    background: linear-gradient(90deg, transparent 257px, rgba(226, 84, 70, .55) 257px 259px, transparent 259px),
+      repeating-linear-gradient(transparent 0 33px, rgba(127, 214, 222, .16) 33px 34px) 0 18px, radial-gradient(420px 260px at 0% 100%, rgba(38, 138, 150, .34), transparent 70%), var(--navy);
+  }
+  .cast-card.exetasis:last-child:nth-child(odd) > p { line-height: 34px; }
+}
 
 /* Elenchus: a card of his own. The arch of Episode 17, the eight Examiners around him, and a star that turns. */
 .cast-card.elenchus {
@@ -907,15 +1064,6 @@ header nav a[href$="lab/"]::before {
 }
 @media (max-width: 960px) { .cast-card.elenchus { grid-template-columns: 1fr; gap: 26px; padding: 42px 26px 22px; } }
 @media (max-width: 480px) { .cast-card.elenchus { padding: 38px 16px 22px; } .elenchus .eight li { width: 13.4%; } }
-@media (min-width: 961px) { /* alone on its row: the vein of gold runs down the card */
-  .cast-card.basanos:last-child:nth-child(odd) {
-    background:
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300' fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cg stroke='%23ffcc57'%3E%3Cpath d='M118-10 140 42 104 92 150 150 132 196 158 236 96 272 40 312' stroke-width='26' opacity='.10'/%3E%3Cpath d='M118-10 140 42 104 92 150 150 132 196 158 236 96 272 40 312' stroke-width='14' opacity='.18'/%3E%3Cpath d='M118-10 140 42 104 92 150 150 132 196 158 236 96 272 40 312' stroke-width='6'/%3E%3C/g%3E%3Cpath d='M117-11 139 41 103 91 149 149 131 195 157 235 95 271 39 311' stroke='%23fff3c4' stroke-width='1.8'/%3E%3C/svg%3E") right 34px top 0 / auto 100% no-repeat,
-      radial-gradient(520px 320px at 100% 50%, rgba(255, 190, 80, .12), transparent 70%),
-      radial-gradient(420px 260px at 0% 100%, rgba(160, 34, 44, .30), transparent 70%), linear-gradient(105deg, #0a0c15, #161a29 60%, var(--navy));
-  }
-  .cast-card.basanos:last-child:nth-child(odd) > p { max-width: 60ch; }
-}
 .cast-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 960px) { .cast-card:last-child:nth-child(odd) { grid-column: auto; } }
 .cast-card > p { color: var(--muted); font-size: 16px; }

@@ -51,7 +51,7 @@ The website's [MT24 Lab page](https://mt24learning.github.io/knowledge-sprint-se
 
 1. Copy its video to `assets/lab/episode-NN.mp4` and its cover to `assets/lab/episode-NN-cover.png`.
 2. In `lab_data.py`, add the episode to `EPISODES` (or fill in the entry already there): `video`, `premiere` (the day it was posted), `posts` (its address on TikTok, Instagram and Facebook) and `dialogue` (English and Arabic, from its script); then move `NEXT` to the following episode. An entry with no video and a future `premiere` is shown as coming.
-3. When the episode brings a new character, add its card: the portrait as `assets/lab/cast-<key>.png` (from `brand/src/site_portraits.py` in mt24-lab) and an entry in `CAST` in `lab.py`. Elenchus has a card of his own, `elenchus_card` in `lab.py`, with its pictures in `assets/lab/elenchus-*.png` and `seal-*.png`.
+3. When the episode brings a new character, add its card: the portrait as `assets/lab/cast-<key>.png` (from `brand/src/site_portraits.py` in mt24-lab) and an entry in `CAST` in `lab.py`. Elenchus has a card of his own, `elenchus_card` in `lab.py`, with its pictures in `assets/lab/elenchus-*.png` and `seal-*.png`. The founders' card is `founders_card` (its claims are in `OVERTURNED`; use only episodes that are out), and `LEADS` lists the guests with a card of their own, who come right after it. Basanos: `basanos_card`, with `assets/lab/basanos-*.png`; the two lumps are range inputs and `docs/site.js` draws their streaks.
 4. Rebuild and check, as above. The page's posters, cast portraits and social card are derived from `assets/lab/`; the videos are copied unchanged.
 
 ## Requirements
