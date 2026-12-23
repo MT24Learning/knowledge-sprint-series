@@ -18,6 +18,10 @@ python3.11 -m venv .venv
 
 On Windows, write `.venv\Scripts\python` in place of `.venv/bin/python`.
 
+## MT24 Lab, Episode 7
+
+[`mt24_lab_episode07_data.py`](mt24_lab_episode07_data.py) gives the computed numbers shown in [Episode 7 of MT24 Lab](https://mt24learning.github.io/knowledge-sprint-series/lab/#episode-7): the leak of Sprint 20 with its seed (187 of 187 right when split by row, 88 of 200 when split by family) and 1,000 more runs with other seeds, the table that refuses bad values and the seal of Sprint 21, and the six rows of Sprint 19. It uses the same package, prints the numbers and writes them to a JSON file beside it. It is not part of the archived code.
+
 ## Versions
 
 First run: Python 3.11.15, numpy 2.4.4, SQLite 3.45.1 (as printed on the images). `requirements.txt` pins these versions.
