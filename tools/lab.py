@@ -108,7 +108,9 @@ WHO = {"mt": "MT24", "cl": "Anatropē", "peira": "Peira", "krisis": "Krisis", "s
        # the thief of Episode 7
        "leak": "The Leak",
        # the light hall of Episode 8
-       "reader": "The Reader", "twins": "The Twins"}
+       "reader": "The Reader", "twins": "The Twins",
+       # the candidates of Episode 9
+       "sleeper": "The Sleeper", "parrot": "The Parrot"}
 
 
 # ---------------------------------------------------------------- media

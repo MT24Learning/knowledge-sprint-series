@@ -20,6 +20,10 @@ python3.13 -m venv .venv
 
 On Windows, write `.venv\Scripts\python` in place of `.venv/bin/python`.
 
+## MT24 Lab, Episode 9
+
+[`mt24_lab_episode09_learning.py`](mt24_lab_episode09_learning.py) gives the computed numbers shown in [Episode 9 of MT24 Lab](https://mt24learning.github.io/knowledge-sprint-series/lab/#episode-9): the 30 new flowers of the sealed exam, the 540 pictures and the model that always says no, the three borders with and without a common scale, the 15 penalties of ridge, and the best of a million coin-flip rules. It uses the same packages and the seeds of the sprints, prints the numbers and writes them to a JSON file beside it. It is not part of the archived code.
+
 ## Versions
 
 First run: Python 3.13.15, numpy 2.5.3, scipy 1.18.1, scikit-learn 1.9.1. `requirements.txt` pins these versions.
