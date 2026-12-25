@@ -19,6 +19,15 @@ python3.11 -m venv .venv
 
 On Windows, write `.venv\Scripts\python` in place of `.venv/bin/python`.
 
+## MT24 Lab, Episode 8
+
+Two files give the computed numbers shown in [Episode 8 of MT24 Lab](https://mt24learning.github.io/knowledge-sprint-series/lab/#episode-8). They are not part of the archived code.
+
+- [`mt24_lab_episode08_tokens.mjs`](mt24_lab_episode08_tokens.mjs) cuts the words of the episode with the real tokenizers of GPT-2, GPT-4 and GPT-4o, and counts the pieces of one greeting in English and in Arabic. It needs Node.js: from a scratch folder that holds a copy of the file, `npm i gpt-tokenizer@4.1.2 && node mt24_lab_episode08_tokens.mjs`. It prints the numbers and writes them to a JSON file in that folder.
+- [`mt24_lab_episode08_merges.py`](mt24_lab_episode08_merges.py) runs the ten merges of the bench on the example words of Sennrich et al. (2016), reads 2 + 3 × 4 both ways and sorts versions 1.9 and 1.10. It needs only `packaging`, already in `requirements.txt`: `.venv/bin/python mt24_lab_episode08_merges.py`.
+
+Checked on 25 December 2026 with Node.js 22.23.5 and gpt-tokenizer 4.1.2: the same numbers as in the episode.
+
 ## Versions
 
 First run: Python 3.11.15; Sprint 25 with hatchling 1.32.4, build 1.6.1 and packaging 26.1 (as printed on the image). `requirements.txt` pins build and packaging; `constraints.txt` pins hatchling, which the build downloads into its own isolated environment.

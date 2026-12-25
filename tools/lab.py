@@ -106,7 +106,9 @@ WHO = {"mt": "MT24", "cl": "Anatropē", "peira": "Peira", "krisis": "Krisis", "s
        "judge": "Consensus, 1926", "drift": "Continental Drift", "geology": "70 years of geology", "meso": "Mesosaurus",
        "sea": "The sea floor", "science": "The scientific community",
        # the thief of Episode 7
-       "leak": "The Leak"}
+       "leak": "The Leak",
+       # the light hall of Episode 8
+       "reader": "The Reader", "twins": "The Twins"}
 
 
 # ---------------------------------------------------------------- media

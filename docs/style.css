@@ -786,8 +786,8 @@ header nav a[href$="lab/"]::before {
 .script li.exetasis b { color: #7fd6de; }
 .script li.elenchus { border-color: rgba(142, 156, 255, .46); }
 .script li.elenchus b { color: #aeb9ff; }
-.script li:is(.judge, .drift, .geology, .meso, .sea, .science, .leak) { border-style: dashed; border-color: rgba(214, 206, 190, .34); }
-.script li:is(.judge, .drift, .geology, .meso, .sea, .science, .leak) b { color: #dcd3bf; }
+.script li:is(.judge, .drift, .geology, .meso, .sea, .science, .leak, .reader, .twins) { border-style: dashed; border-color: rgba(214, 206, 190, .34); }
+.script li:is(.judge, .drift, .geology, .meso, .sea, .science, .leak, .reader, .twins) b { color: #dcd3bf; }
 .script li p { font-size: 15px; line-height: 1.5; margin-top: 2px; }
 .script li p[lang="ar"], .ep-facts [lang="ar"] { font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, sans-serif; }
 .script li p[lang="ar"] { color: var(--muted); font-size: 16px; }
