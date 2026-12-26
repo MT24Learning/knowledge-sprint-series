@@ -110,7 +110,9 @@ WHO = {"mt": "MT24", "cl": "Anatropē", "peira": "Peira", "krisis": "Krisis", "s
        # the light hall of Episode 8
        "reader": "The Reader", "twins": "The Twins",
        # the candidates of Episode 9
-       "sleeper": "The Sleeper", "parrot": "The Parrot"}
+       "sleeper": "The Sleeper", "parrot": "The Parrot",
+       # the black box of Episode 10
+       "neuron": "The Neuron", "trio": "Three Neurons"}
 
 
 # ---------------------------------------------------------------- media

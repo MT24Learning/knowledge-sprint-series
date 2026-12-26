@@ -17,6 +17,10 @@ python3.13 -m venv .venv
 
 On Windows, write `.venv\Scripts\python` in place of `.venv/bin/python`.
 
+## MT24 Lab, Episode 10
+
+[`mt24_lab_episode10_networks.py`](mt24_lab_episode10_networks.py) gives the computed numbers shown in [Episode 10 of MT24 Lab](https://mt24learning.github.io/knowledge-sprint-series/lab/#episode-10): one neuron on the two light switches and the round from which it repeats itself, the hidden layer that folds the sheet, the slope checked two ways, the three step sizes, the start from zero, and the signal that fades through twelve layers. It uses the same packages and the seeds of the sprints, prints the numbers and writes them to a JSON file beside it. It is not part of the archived code.
+
 ## Versions
 
 First run: Python 3.13.15, numpy 2.5.3, scikit-learn 1.9.1 (make_moons in Sprint 32). `requirements.txt` pins these versions.
