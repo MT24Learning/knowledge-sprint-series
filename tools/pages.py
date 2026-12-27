@@ -246,11 +246,12 @@ def head(b, *, title, description, path, image, image_size, depth, jsonld, kind=
 ELENKOSMOS = "https://mt24elenkosmos.github.io/"
 BRANCHES = [("Learning", "https://mt24learning.github.io/knowledge-sprint-series/"),
             ("Lab", "https://mt24learning.github.io/knowledge-sprint-series/lab/"),
+            ("Kodopragma", ELENKOSMOS + "#kodopragma"),
             ("Apps", ELENKOSMOS + "#apps"), ("Signature", ELENKOSMOS + "signature/"), ("Ethos", ELENKOSMOS + "ethos/")]
 
 
 def elenkosmos_bar(path, up):
-    """The line above the header, the same on every MT24 site: MT24 Elenkosmos and its branches, five planets on
+    """The line above the header, the same on every MT24 site: MT24 Elenkosmos and its branches, six planets on
     one orbit. The light reaches the branch you are in; on arrival at the series or at the Lab it travels there."""
     here = 1 if path == "lab/" else 0
     arrival = path in ("", "lab/")
@@ -260,7 +261,7 @@ def elenkosmos_bar(path, up):
          'alt="MT24 Elenkosmos"></a>',
          '    <div class="sky">',
          f'    <svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path {arc}/>'
-         f'<path class="lit" style="--here: {10 + 20 * here}%" {arc}/></svg>', "    <ul>"]
+         f'<path class="lit" style="--here: {(9.2, 24.2)[here]}%" {arc}/></svg>', "    <ul>"]
     for i, (label, url) in enumerate(BRANCHES):
         mark = f' aria-current="{"page" if arrival else "true"}"' if i == here else ""
         w.append(f'      <li><a href="{url}"{mark}><i></i>{label}</a></li>')
