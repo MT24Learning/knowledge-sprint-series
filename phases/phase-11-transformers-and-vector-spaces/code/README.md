@@ -18,6 +18,10 @@ python3.13 -m venv .venv
 
 On Windows, write `.venv\Scripts\python` in place of `.venv/bin/python`.
 
+## MT24 Lab, Episode 11
+
+[`mt24_lab_episode11_vectors.py`](mt24_lab_episode11_vectors.py) gives the computed numbers shown in [Episode 11 of MT24 Lab](https://mt24learning.github.io/knowledge-sprint-series/lab/#episode-11): the angles between “cat” and other words, king − man + woman with and without the question’s own words, the neighbours of “hot”, the word “bank” before and after attention in two sentences, the layer that cannot see order, and the share of its weights outside attention. It uses the same packages, the seed of Sprint 35 and the GloVe vectors that Sprint 33 downloads (run that file first), prints the numbers and writes them to a JSON file beside it. It is not part of the archived code.
+
 ## Versions
 
 First run: Python 3.13.16, numpy 2.5.3, scipy 1.18.1, gensim 4.4.0. `requirements.txt` pins these versions.

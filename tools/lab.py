@@ -112,7 +112,9 @@ WHO = {"mt": "MT24", "cl": "Anatropē", "peira": "Peira", "krisis": "Krisis", "s
        # the candidates of Episode 9
        "sleeper": "The Sleeper", "parrot": "The Parrot",
        # the black box of Episode 10
-       "neuron": "The Neuron", "trio": "Three Neurons"}
+       "neuron": "The Neuron", "trio": "Three Neurons",
+       # the observatory of Episode 11
+       "bank": "The word “bank”", "banks": "River Bank and Money Bank"}
 
 
 # ---------------------------------------------------------------- media
