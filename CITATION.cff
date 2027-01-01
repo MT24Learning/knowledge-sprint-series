@@ -75,3 +75,6 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25205620
     description: "Phase 16: Causality & Information Theory (Sprints 49–53), version 1.0"
+  - type: doi
+    value: 10.5281/zenodo.25867196
+    description: "Phase 17: Knowledge Graphs & Constraints (Sprints 54–58), version 1.0"

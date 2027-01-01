@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="#phases"><img src="https://img.shields.io/badge/phases%20archived-16%20of%2027-0B9C93?style=flat-square" alt="phases archived: 16 of 27"></a>
-  <a href="#every-sprint"><img src="https://img.shields.io/badge/sprints-53%20of%2090-2A7CF6?style=flat-square" alt="sprints: 53 of 90"></a>
+  <a href="#phases"><img src="https://img.shields.io/badge/phases%20archived-17%20of%2027-0B9C93?style=flat-square" alt="phases archived: 17 of 27"></a>
+  <a href="#every-sprint"><img src="https://img.shields.io/badge/sprints-58%20of%2090-2A7CF6?style=flat-square" alt="sprints: 58 of 90"></a>
   <a href="https://zenodo.org/communities/mt24-learning"><img src="https://img.shields.io/badge/archive-Zenodo-1682D4?style=flat-square" alt="archive: Zenodo"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-CC%20BY--NC--SA%204.0-061127?style=flat-square" alt="licence: CC BY-NC-SA 4.0"></a>
 </p>
@@ -15,9 +15,9 @@
 
 This series is an entry point, not a full course. Each sprint opens a field that stands on its own, with its own textbooks, methods and open questions, and no set of images can cover it. The trusted sources on every sprint are where the real study continues.
 
-This repository is the browsable index of the series: every published sprint, every phase summary and the DOI of each phase's archived edition. The permanent, citable archive lives on Zenodo, in the [MT24 Learning community](https://zenodo.org/communities/mt24-learning). The same index is also published as a website: [mt24learning.github.io/knowledge-sprint-series](https://mt24learning.github.io/knowledge-sprint-series/). On the website, every image of Phases 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 is also written out as text, page by page, with a [search](https://mt24learning.github.io/knowledge-sprint-series/search/) across it.
+This repository is the browsable index of the series: every published sprint, every phase summary and the DOI of each phase's archived edition. The permanent, citable archive lives on Zenodo, in the [MT24 Learning community](https://zenodo.org/communities/mt24-learning). The same index is also published as a website: [mt24learning.github.io/knowledge-sprint-series](https://mt24learning.github.io/knowledge-sprint-series/). On the website, every image of Phases 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17 is also written out as text, page by page, with a [search](https://mt24learning.github.io/knowledge-sprint-series/search/) across it.
 
-**Progress:** 16 of 27 phases archived, 53 of 90 sprints (59%).
+**Progress:** 17 of 27 phases archived, 58 of 90 sprints (64%).
 
 **Watch it:** [MT24 Lab](https://mt24learning.github.io/knowledge-sprint-series/lab/) turns each phase into a short animated episode, with English dialogue and Arabic subtitles, posted as @mt24.learning on [TikTok](https://www.tiktok.com/@mt24.learning), [Instagram](https://www.instagram.com/mt24.learning/) and [Facebook](https://www.facebook.com/mt24.Learning).
 
@@ -55,7 +55,8 @@ This repository is the browsable index of the series: every published sprint, ev
     <td align="center" valign="top" width="33%"><a href="phases/phase-16-causality-and-information-theory/README.md"><img src="assets/thumbs/phase-16.jpg" width="260" alt="Phase 16 summary: Causality & Information Theory"></a><br><a href="phases/phase-16-causality-and-information-theory/README.md"><b>Phase 16</b> · Causality & Information Theory</a><br><sub>Sprints 49–53</sub></td>
   </tr>
   <tr>
-    <td align="center" valign="top" width="33%"><img src="assets/thumbs/next-phase.jpg" width="260" alt="Phase 17, coming next"><br><b>Phase 17</b> · Knowledge Graphs & Constraints<br><sub>Coming next</sub></td>
+    <td align="center" valign="top" width="33%"><a href="phases/phase-17-knowledge-graphs-and-constraints/README.md"><img src="assets/thumbs/phase-17.jpg" width="260" alt="Phase 17 summary: Knowledge Graphs & Constraints"></a><br><a href="phases/phase-17-knowledge-graphs-and-constraints/README.md"><b>Phase 17</b> · Knowledge Graphs & Constraints</a><br><sub>Sprints 54–58</sub></td>
+    <td align="center" valign="top" width="33%"><img src="assets/thumbs/next-phase.jpg" width="260" alt="Phase 18, coming next"><br><b>Phase 18</b> · Conceptual Tools for Modelling<br><sub>Coming next</sub></td>
   </tr>
 </table>
 
@@ -77,13 +78,14 @@ This repository is the browsable index of the series: every published sprint, ev
 | 14 | [AI Security & Robustness](phases/phase-14-ai-security-and-robustness/README.md) | 42–44 | 7 November 2026 | [10.5281/zenodo.24142098](https://doi.org/10.5281/zenodo.24142098) |
 | 15 | [Structured Claims & Ground Truth](phases/phase-15-structured-claims-and-ground-truth/README.md) | 45–48 | 17 November 2026 | [10.5281/zenodo.24387974](https://doi.org/10.5281/zenodo.24387974) |
 | 16 | [Causality & Information Theory](phases/phase-16-causality-and-information-theory/README.md) | 49–53 | 25 November 2026 | [10.5281/zenodo.25205620](https://doi.org/10.5281/zenodo.25205620) |
+| 17 | [Knowledge Graphs & Constraints](phases/phase-17-knowledge-graphs-and-constraints/README.md) | 54–58 | 23 December 2026 | [10.5281/zenodo.25867196](https://doi.org/10.5281/zenodo.25867196) |
 
-Phase 17, *Knowledge Graphs & Constraints* (Sprints 54–58), comes next. A phase joins this repository after all of its images are public and its edition is archived on Zenodo.
+Phase 18, *Conceptual Tools for Modelling* (Sprints 59–61), comes next. A phase joins this repository after all of its images are public and its edition is archived on Zenodo.
 
 ## Every sprint
 
 <details>
-<summary>All 53 published sprints, in order</summary>
+<summary>All 58 published sprints, in order</summary>
 
 | Sprint | Title | Phase |
 | ---: | --- | --- |
@@ -140,6 +142,11 @@ Phase 17, *Knowledge Graphs & Constraints* (Sprints 54–58), comes next. A phas
 | 51 | [Identifying a Causal Effect from Observational Data](phases/phase-16-causality-and-information-theory/README.md#sprint-5190--identifying-a-causal-effect-from-observational-data) | 16 · Causality & Information Theory |
 | 52 | [Entropy: Measuring Uncertainty in Bits](phases/phase-16-causality-and-information-theory/README.md#sprint-5290--entropy-measuring-uncertainty-in-bits) | 16 · Causality & Information Theory |
 | 53 | [Mutual Information: Dependence Beyond Correlation](phases/phase-16-causality-and-information-theory/README.md#sprint-5390--mutual-information-dependence-beyond-correlation) | 16 · Causality & Information Theory |
+| 54 | [From Facts to a Knowledge Graph: Querying Linked Data](phases/phase-17-knowledge-graphs-and-constraints/README.md#sprint-5490--from-facts-to-a-knowledge-graph-querying-linked-data) | 17 · Knowledge Graphs & Constraints |
+| 55 | [Schemas and Inference: What a Graph Can Conclude](phases/phase-17-knowledge-graphs-and-constraints/README.md#sprint-5590--schemas-and-inference-what-a-graph-can-conclude) | 17 · Knowledge Graphs & Constraints |
+| 56 | [Validating a Graph: Shapes and Constraints](phases/phase-17-knowledge-graphs-and-constraints/README.md#sprint-5690--validating-a-graph-shapes-and-constraints) | 17 · Knowledge Graphs & Constraints |
+| 57 | [Predicting Missing Links: Knowledge Graph Embeddings](phases/phase-17-knowledge-graphs-and-constraints/README.md#sprint-5790--predicting-missing-links-knowledge-graph-embeddings) | 17 · Knowledge Graphs & Constraints |
+| 58 | [Graph Algorithms: Paths, Reachability & Centrality](phases/phase-17-knowledge-graphs-and-constraints/README.md#sprint-5890--graph-algorithms-paths-reachability--centrality) | 17 · Knowledge Graphs & Constraints |
 
 </details>
 
