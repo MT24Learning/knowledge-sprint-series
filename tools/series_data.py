@@ -326,6 +326,32 @@ PHASES = [
                  covers="Mutual information as the bits one variable saves on another, why it catches U shapes and cycles that correlation misses, plug-in estimation with bins, and how shuffled copies show the upward bias of plug-in estimates on limited data.",
                  tryit="On 1,461 days of Seattle weather (2012–2015, NOAA data transformed for teaching) month and a wet day have r = −0.03 yet share 0.108 bits, 11% of the wet-day entropy; the largest of 1,000 shuffles reached 0.017. For month and maximum temperature the shuffles average 0.050 bits, close to the bias formula's 0.049."),
          ]),
+    dict(n=17, title="Knowledge Graphs & Constraints", first="2026-12-23", v="10.5281/zenodo.25867196", c="10.5281/zenodo.25867195",
+         line="A missing nationality, a term with two parents, shuffled birthplaces, answers seen in reverse and a small airport: five popular claims tested in code.",
+         result="In FB15k-237 I shuffled the birthplaces: 2,736 of 2,783 changed, and 2,732 of those entries passed my SHACL shape.",
+         summary="MT24_Learning_Phase17_Summary.png",
+         sprints=[
+            dict(n=54, title="From Facts to a Knowledge Graph: Querying Linked Data", file="MT24_Learning_Phase17_Sprint54_From_Facts_to_a_Knowledge_Graph.png",
+                 tagline="“False” can mean the fact is missing from this copy.",
+                 covers="Facts as subject, predicate and object, asking a graph with SPARQL (ASK, SELECT, NOT EXISTS), closed-world and open-world reading of a missing fact, and where the gaps of a test set come from.",
+                 tryit="FB15k-237 holds 310,116 facts cut from Freebase. Asked whether its 36 US presidents were American, it answers False for 8, Ronald Reagan included; FB15k, the larger set it was cut from, has all 8."),
+            dict(n=55, title="Schemas and Inference: What a Graph Can Conclude", file="MT24_Learning_Phase17_Sprint55_Schemas_and_Inference.png",
+                 tagline="A reasoner writes down what the definitions already imply.",
+                 covers="What a schema adds to a graph, why a class hierarchy need not be a tree, how a reasoner places terms by their definitions, and why an RDFS rule infers and does not check.",
+                 tryit="In the Gene Ontology release of 21 December 2026, 38.3% of the 37,875 terms have two or more parents; the best tree with one parent per term keeps 66.3% of the 350,858 ancestor facts."),
+            dict(n=56, title="Validating a Graph: Shapes and Constraints", file="MT24_Learning_Phase17_Sprint56_Validating_a_Graph_Shapes_Constraints.png",
+                 tagline="A validator checks what the shape asks, not whether it is true.",
+                 covers="SHACL shapes and their report, why valid data can still be wrong, the difference between inferring (OWL) and checking (SHACL), false alarms and escapes, and a rule across two facts.",
+                 tryit="A shape for the entries of FB15k-237 with a gender or a birthplace finds 19 violations, 17 of them entries that are not people. After a shuffle that changes 2,736 of 2,783 birthplaces it still finds 19, and 2,732 of the changed entries pass."),
+            dict(n=57, title="Predicting Missing Links: Knowledge Graph Embeddings", file="MT24_Learning_Phase17_Sprint57_Predicting_Missing_Links_Knowledge_Graph_Embeddings.png",
+                 tagline="The answer was in the training set, written backwards.",
+                 covers="Items and relations as lists of numbers (ComplEx), scoring a guess by its rank, how inverse relations leak test answers into training, and the repaired set WN18RR.",
+                 tryit="A small ComplEx model (50 complex numbers per item, 10 passes, one seed) gets 93% of its first answers right on WN18: 99% where the reversed fact is in training and 13% where it is not. On WN18RR it gets 37%."),
+            dict(n=58, title="Graph Algorithms: Paths, Reachability & Centrality", file="MT24_Learning_Phase17_Sprint58_Graph_Algorithms_Paths_Reachability_Centrality.png",
+                 tagline="The key crossroads is not always the best connected.",
+                 covers="Shortest paths and reachability, betweenness centrality, comparing a real map with shuffled ones that keep every airport's number of links, and testing a hub by taking it away.",
+                 tryit="On 3,188 airports and 18,833 direct links (OpenFlights, June 2014, unweighted) Amsterdam is 1st by links and 6th by betweenness; Anchorage, 284th by links, is 3rd by betweenness, and closing it cuts off 87 airports."),
+         ]),
 ]
 
 MILESTONES = [
@@ -337,7 +363,7 @@ MILESTONES = [
              "result and the DOI of its archived edition."),
 ]
 
-NEXT = dict(n=17, title="Knowledge Graphs & Constraints", sprints="54–58", status="next")
+NEXT = dict(n=18, title="Conceptual Tools for Modelling", sprints="59–61", status="next")
 
 CODE_RECORDS = [
     dict(phases=(1, 14), v="10.5281/zenodo.24201674", c="10.5281/zenodo.24201673",

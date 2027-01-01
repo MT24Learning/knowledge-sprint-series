@@ -1,0 +1,12 @@
+# Phase 17 code, tested with Python 3.13.18.
+# Sprints 54, 55 and 56
+rdflib==7.6.0
+# Sprint 55
+owlrl==7.6.2
+# Sprint 56
+pyshacl==0.40.2
+# Sprint 57
+numpy==2.5.3
+pandas==3.0.5
+# Sprint 58
+networkx==3.7

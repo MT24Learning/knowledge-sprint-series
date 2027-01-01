@@ -527,7 +527,7 @@ body.scrolled .back-float { opacity: 1; transform: none; pointer-events: auto; }
 .sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .sources li { position: relative; padding: 7px 0 7px 22px; border-bottom: 1px solid var(--line); font-size: 15.5px; }
 .sources li::before { content: "◆"; position: absolute; left: 0; top: 7px; color: var(--acc-text); font-size: 12px; line-height: 1.9; }
-.sources a { color: #D7E1F1; text-decoration: none; }
+.sources a { color: #D7E1F1; text-decoration: none; overflow-wrap: anywhere; }
 .sources a:hover { color: var(--text); text-decoration: underline; text-decoration-color: var(--acc-text); text-underline-offset: 3px; }
 
 /* pager and citation */

@@ -1,4 +1,4 @@
-<sub>[← Phase 15](../phase-15-structured-claims-and-ground-truth/README.md) · [All phases](../../README.md)</sub>
+<sub>[← Phase 15](../phase-15-structured-claims-and-ground-truth/README.md) · [All phases](../../README.md) · [Phase 17 →](../phase-17-knowledge-graphs-and-constraints/README.md)</sub>
 
 # Phase 16 · Causality & Information Theory
 
@@ -96,4 +96,4 @@ This DOI points to version 1.0, the edition archived as first published. To cite
 
 ---
 
-<sub>[← Phase 15](../phase-15-structured-claims-and-ground-truth/README.md) · [All phases](../../README.md)</sub>
+<sub>[← Phase 15](../phase-15-structured-claims-and-ground-truth/README.md) · [All phases](../../README.md) · [Phase 17 →](../phase-17-knowledge-graphs-and-constraints/README.md)</sub>
